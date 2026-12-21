@@ -22,20 +22,20 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Іс-шараларға өту</a>
+<a class="skip" href="#main" data-t="skip">Іс-шараларға өту</a>
 <header class="top">
-  <a class="brand" href="#" data-go="today" aria-label="Алматы күнтізбесі, басты бет">
+  <a class="brand" href="#" data-go="today" data-a="home" aria-label="Алматы күнтізбесі, басты бет">
     <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple-logo"/></svg>
-    <span>Алматы күнтізбесі</span>
+    <span class="bt"><span data-t="title">Алматы күнтізбесі</span><small class="demo" data-t="demo">Демо нұсқа</small></span>
   </a>
-  <span class="demo">Демо нұсқа</span>
-  <nav class="tabs" aria-label="Бөлімдер">
-    <button data-view="day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5c-1.4-1.6-3.6-1.8-5.2-.6-2.3 1.8-2.4 5.4-.6 8.6 1.400 2.600 3.500 3.900 5.800 2.900 2.300 1 4.400-.3 5.800-2.900 1.800-3.200 1.700-6.800-.6-8.600-1.600-1.200-3.800-1-5.200.6zM12 7.500c0-2 .8-3.600 2.600-4.300"/></svg><span>Бүгін</span></button>
-    <button data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19 8 9l3.500 5.500L15.500 6l6 13z"/></svg><span>Апта</span></button>
-    <button data-view="month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></svg><span>Ай</span></button>
-    <button data-view="year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 8l4 6 2-2.500L21 20zM10 8V3l5 2-5 2"/></svg><span>Жыл</span></button>
-    <button data-view="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 14.500l5-5M8 11l-2.500 2.500a3.500 3.500 0 0 0 5 5L13 16M11 8l2.500-2.500a3.500 3.500 0 0 1 5 5L16 13"/></svg><span>Дереккөздер</span></button>
+  <nav class="tabs" data-a="nav" aria-label="Бөлімдер">
+    <button data-view="day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5c-1.4-1.6-3.6-1.8-5.2-.6-2.3 1.8-2.4 5.4-.6 8.6 1.400 2.600 3.500 3.900 5.800 2.900 2.300 1 4.400-.3 5.800-2.900 1.800-3.200 1.700-6.800-.6-8.600-1.600-1.200-3.800-1-5.200.6zM12 7.500c0-2 .8-3.600 2.600-4.300"/></svg><span data-t="tabs.day">Бүгін</span></button>
+    <button data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19 8 9l3.500 5.500L15.500 6l6 13z"/></svg><span data-t="tabs.week">Апта</span></button>
+    <button data-view="month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></svg><span data-t="tabs.month">Ай</span></button>
+    <button data-view="year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 8l4 6 2-2.500L21 20zM10 8V3l5 2-5 2"/></svg><span data-t="tabs.year">Жыл</span></button>
+    <button data-view="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 14.500l5-5M8 11l-2.500 2.500a3.500 3.500 0 0 0 5 5L13 16M11 8l2.500-2.500a3.500 3.500 0 0 1 5 5L16 13"/></svg><span data-t="tabs.sources">Дереккөздер</span></button>
   </nav>
+  <div class="til" role="group" data-a="lang" aria-label="Сайт тілі"><button data-lang="kk" lang="kk" title="Қазақша" aria-pressed="true">ҚАЗ</button><button data-lang="ru" lang="ru" title="Русский" aria-pressed="false">РУС</button></div>
 </header>
 
 <section class="hero" id="hero">
@@ -47,28 +47,28 @@
 </section>
 
 <div class="filters" id="filters">
-  <div class="chips" role="group" aria-label="Бағыт">
-    <button class="chip" data-cat="">Барлығы</button>
-    <button class="chip" data-cat="youth"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>Жастар</button>
-    <button class="chip" data-cat="culture"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>Мәдениет</button>
-    <button class="chip" data-cat="sport"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>Спорт</button>
+  <div class="chips" role="group" data-a="dir" aria-label="Бағыт">
+    <button class="chip" data-cat="" data-t="every">Барлығы</button>
+    <button class="chip" data-cat="youth"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><span data-t="CAT.youth">Жастар</span></button>
+    <button class="chip" data-cat="culture"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><span data-t="CAT.culture">Мәдениет</span></button>
+    <button class="chip" data-cat="sport"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><span data-t="CAT.sport">Спорт</span></button>
   </div>
   <div class="chips">
-    <button class="chip free" data-flag="free">Тегін</button>
-    <button class="chip" data-flag="kids">Балалармен</button>
-    <label class="sel"><span class="vh">Аудан</span><select id="district"></select></label>
+    <button class="chip free" data-flag="free" data-t="free">Тегін</button>
+    <button class="chip" data-flag="kids" data-t="kids">Балалармен</button>
+    <label class="sel"><span class="vh" data-t="area">Аудан</span><select id="district"></select></label>
   </div>
 </div>
 
 <main id="main" tabindex="-1"></main>
 
 <footer>
-  <p><b>Алматы күнтізбесі</b> – жеке бастама аясындағы демо нұсқа, әкімдіктің ресми ресурсы емес.</p>
-  <p>Әр іс-шараның дереккөзі карточкасында көрсетілген. Уақыты мен бағасы өзгеруі мүмкін, барар алдында дереккөзден тексеріңіз.</p>
+  <p data-t="foot1"><b>Алматы күнтізбесі</b> – жеке бастама аясындағы демо нұсқа, әкімдіктің ресми ресурсы емес.</p>
+  <p data-t="foot2">Әр іс-шараның дереккөзі карточкасында көрсетілген. Уақыты мен бағасы өзгеруі мүмкін, барар алдында дереккөзден тексеріңіз.</p>
   <p id="updated"></p>
 </footer>
 
-<dialog id="dlg" aria-label="Іс-шара туралы"></dialog>
+<dialog id="dlg" data-a="dlg" aria-label="Іс-шара туралы"></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -88,6 +88,7 @@
   </defs>
 </svg>
 <script src="data/events.js"></script>
+<script src="data/ru.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

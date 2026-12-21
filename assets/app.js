@@ -1,15 +1,72 @@
 (() => {
 "use strict";
-const D = window.ALMATY_DATA, $ = s => document.querySelector(s), main = $("#main");
-const MON = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
-const MS = ["Қаң","Ақп","Нау","Сәу","Мам","Мау","Шіл","Там","Қыр","Қаз","Қар","Жел"];
-const MD = ["қаңтарға","ақпанға","наурызға","сәуірге","мамырға","маусымға","шілдеге","тамызға","қыркүйекке","қазанға","қарашаға","желтоқсанға"];
-const DOW = ["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"];
-const DS = ["Жс","Дс","Сс","Ср","Бс","Жм","Сн"];
-const CAT = {youth:"Жастар", culture:"Мәдениет", sport:"Спорт"};
-const KIND = {official:"Ресми көздер", venue:"Өткізу орындары", ticket:"Билет және афиша қызметтері", media:"Қалалық және спорт БАҚ"};
-const WAIT = {window:"Күні нақтыланады", yearly:"Жыл сайынғы, күні жарияланбаған", plan:"Жоспарда, күні жарияланбаған"};
-const MK = {h:"Мемлекеттік мереке", d:"Атаулы күн", j:"Мерейтой"};
+const KK = window.ALMATY_DATA, R = window.ALMATY_RU, $ = s => document.querySelector(s), main = $("#main");
+const pl = (n,a,b,c) => n%10===1&&n%100!==11 ? a : n%10>1&&n%10<5&&(n%100<10||n%100>20) ? b : c;
+const da = t => t.endsWith("30") ? "да" : "де";
+
+/* ---------- екі тіл: қазақша және орысша ---------- */
+const TX = {
+kk:{
+ title:"Алматы күнтізбесі", about:"Бүгін Алматыда қайда баруға болады: жастар, мәдениет және спорт іс-шаралары бір күнтізбеде.", home:"Алматы күнтізбесі, басты бет", skip:"Іс-шараларға өту", demo:"Демо нұсқа", nav:"Бөлімдер", lang:"Сайт тілі",
+ tabs:{day:"Бүгін",week:"Апта",month:"Ай",year:"Жыл",sources:"Дереккөздер"}, dir:"Бағыт", every:"Барлығы", kids:"Балалармен", area:"Аудан", areas:"Барлық аудан", dlg:"Іс-шара туралы",
+ foot1:"<b>Алматы күнтізбесі</b> – жеке бастама аясындағы демо нұсқа, әкімдіктің ресми ресурсы емес.", foot2:"Әр іс-шараның дереккөзі карточкасында көрсетілген. Уақыты мен бағасы өзгеруі мүмкін, барар алдында дереккөзден тексеріңіз.",
+ MON:["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"],
+ NOM:["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"],
+ MS:["Қаң","Ақп","Нау","Сәу","Мам","Мау","Шіл","Там","Қыр","Қаз","Қар","Жел"],
+ DOW:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"], DS:["Жс","Дс","Сс","Ср","Бс","Жм","Сн"],
+ CAT:{youth:"Жастар",culture:"Мәдениет",sport:"Спорт"}, KIND:{official:"Ресми көздер",venue:"Өткізу орындары",ticket:"Билет және афиша қызметтері",media:"Қалалық және спорт БАҚ"},
+ WAIT:{window:"Күні нақтыланады",yearly:"Жыл сайынғы, күні жарияланбаған",plan:"Жоспарда, күні жарияланбаған"}, MK:{h:"Мемлекеттік мереке",d:"Атаулы күн",j:"Мерейтой"},
+ dist:d=>d+" ауданы", opt:d=>d, y:"ж.", yw:"жыл", from:n=>n+"\u00a0₸-ден", ask:"Бағасын нақтылаңыз", free:"Тегін",
+ until:k=>`${+k.slice(8)} ${["қаңтарға","ақпанға","наурызға","сәуірге","мамырға","маусымға","шілдеге","тамызға","қыркүйекке","қазанға","қарашаға","желтоқсанға"][+k.slice(5,7)-1]} дейін`,
+ n:n=>`${n} іс-шара`, big:n=>`${n} ірі іс-шара`, prevW:"Алдыңғы апта", nextW:"Келесі апта", prevM:"Алдыңғы ай", nextM:"Келесі ай",
+ other:"Басқа күндері", map:"Картадан көру", open:"Ашық", live:"Қазір өтіп жатыр", past:"Өтіп кетті", wTime:"Уақыты нақтыланады", wPlace:"Орны нақтыланады", wBoth:"Орны мен уақыты нақтыланады", rowT:r=>r+", уақыты нақтыланады",
+ hours:"Жұмыс уақыты", window:"Аралығы", term:"Мерзімі", src:"Дереккөз", src1:"дереккөз", ics:"Күнтізбеге қосу", share:"Бөлісу", hol:"мемлекеттік мереке",
+ none:(w,o,f)=>`${w} бекітілген іс-шара әзірге жоқ.${o?` Күні бойы ашық орындар: ${o}, оның ішінде тегіні: ${f}.`:""}`,
+ sum:(w,n,t,o,f)=>`${w} ${n} іс-шара өтеді${t?`, алғашқысы ${t}-${da(t)} басталады`:""}.${o?` Күні бойы ашық тағы ${o} орын бар.`:""}${f?` Тегін кіруге болатыны: ${f}.`:""}`,
+ inToday:"Бүгін қалада", inTmr:"Ертең қалада", inDay:"Бұл күні қалада", dToday:"Бүгін Алматыда", dDay:"Алматыда", allDay:"Күні бойы ашық",
+ noF:"Таңдалған сүзгіге сай уақыты белгіленген іс-шара жоқ.", no:"Бұл күнге бекітілген іс-шара әзірге жоқ.", seeOpen:"Күні бойы ашық орындарды қараңыз.", next:"Келесісі", reset:"Сүзгіні тазарту", prog:"Күн бағдарламасы", soon:"Күні нақтыланады",
+ rev:"Күн шолуы", revT:d=>`${d} күнінің барлық іс-шарасы бір хабарламада: Telegram немесе WhatsApp арқылы жіберуге дайын.`, revB:"Шолуды көшіру", now:", бүгін", noneW:"Бекітілген іс-шара жоқ.", days:"Атаулы күндер",
+ openM:"Ай күнтізбесін ашу", noM:"Бұл айға іс-шара әзірге жарияланбаған.", more:x=>`Театр, концерт, матч және басқа ${x} іс-шара`,
+ rulesT:"Іріктеу ережесі", rules:["Әр іс-шарада дереккөзге тікелей сілтеме болады. Сілтемесі жоқ хабарлама күнтізбеге кірмейді.","Мәліметтер әртүрлі болса, ресми көз бен өткізу орнының сайты басым саналады, айырмашылығы карточкада жазылады.","«Тегін» белгісі кіру тегін екені дереккөзде айтылған немесе алаң көпшілікке ашық болғанда ғана қойылады.","Орны немесе уақыты жарияланбаған іс-шараға «Орны нақтыланады» не «Уақыты нақтыланады» белгісі қойылады.","Нақты күні жарияланбаған іс-шара «Күні нақтыланады» бөлімінде тұрады және күндік санаққа кірмейді. Жыл сайынғы іс-шараның мерзімі 2026 жылғы күндерімен берілген.","Мерейтойлар туған немесе құрылған күн бойынша есептелген. Оларға арналған іс-шаралар жарияланғанда бөлек қосылады."],
+ leadW:"Шың неғұрлым биік болса, сол күні іс-шара соғұрлым көп. Күнді басып, толығырақ қараңыз.", h1M:"Ай жоспары", leadM:"Күнді таңдаңыз, сол күнгі барлық іс-шара ашылады.", leadY:"Жылдың ірі іс-шаралары. Шың неғұрлым биік болса, сол айға белгіленген іс-шара соғұрлым көп.", leadS:"Күнтізбе осы көздердегі ашық хабарландырулардан жиналады.",
+ icsOk:"Күнтізбе файлы жүктелді", shareOk:"Іс-шара туралы мәтін көшірілді", revOk:"Шолу көшірілді", close:"Жабу",
+ upd:(u,h,a,b)=>`Соңғы жаңарту: ${u}, ${h}. Кезең: ${a} – ${b}`
+},
+ru:{
+ title:"Календарь Алматы", about:"Куда сходить в Алматы сегодня: события для молодежи, культура и спорт в одном календаре.", home:"Календарь Алматы, главная страница", skip:"Перейти к событиям", demo:"Демоверсия", nav:"Разделы", lang:"Язык сайта",
+ tabs:{day:"Сегодня",week:"Неделя",month:"Месяц",year:"Год",sources:"Источники"}, dir:"Направление", every:"Все", kids:"С детьми", area:"Район", areas:"Все районы", dlg:"О событии",
+ foot1:"<b>Календарь Алматы</b> – демоверсия в рамках личной инициативы, официальным ресурсом акимата не является.", foot2:"Источник каждого события указан в карточке. Время и цена могут измениться, проверьте их в источнике перед посещением.",
+ MON:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
+ NOM:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+ MS:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],
+ DOW:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"], DS:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],
+ CAT:{youth:"Молодежь",culture:"Культура",sport:"Спорт"}, KIND:{official:"Официальные источники",venue:"Площадки",ticket:"Билетные сервисы и афиши",media:"Городские и спортивные СМИ"},
+ WAIT:{window:"День уточняется",yearly:"Ежегодное, дата не объявлена",plan:"В планах, дата не объявлена"}, MK:{h:"Государственный праздник",d:"Памятная дата",j:"Юбилей"},
+ dist:d=>DR[d]+" район", opt:d=>DR[d], y:"г.", yw:"год", from:n=>"от "+n+"\u00a0₸", ask:"Цену уточняйте", free:"Бесплатно",
+ until:k=>"до "+fmt(k),
+ n:n=>`${n} ${pl(n,"событие","события","событий")}`, big:n=>`${n} ${pl(n,"крупное событие","крупных события","крупных событий")}`, prevW:"Предыдущая неделя", nextW:"Следующая неделя", prevM:"Предыдущий месяц", nextM:"Следующий месяц",
+ other:"Другие даты", map:"На карте", open:"Открыто", live:"Идет сейчас", past:"Прошло", wTime:"Время уточняется", wPlace:"Место уточняется", wBoth:"Место и время уточняются", rowT:r=>r+", время уточняется",
+ hours:"Время работы", window:"Период", term:"Срок", src:"Источник", src1:"источник", ics:"В мой календарь", share:"Поделиться", hol:"государственный праздник",
+ none:(w,o,f)=>`${w} пока нет утвержденных событий.${o?` Мест, открытых весь день: ${o}, из них бесплатных: ${f}.`:""}`,
+ sum:(w,n,t,o,f)=>`${w} ${TX.ru.n(n)}${t?`, первое начинается в ${t}`:""}.${o?` Еще ${o} ${pl(o,"место открыто","места открыты","мест открыто")} весь день.`:""}${f?` Бесплатных: ${f}.`:""}`,
+ inToday:"Сегодня в городе", inTmr:"Завтра в городе", inDay:"В этот день в городе", dToday:"Сегодня в Алматы", dDay:"В Алматы", allDay:"Открыто весь день",
+ noF:"По выбранному фильтру событий с точным временем нет.", no:"На этот день утвержденных событий пока нет.", seeOpen:"Посмотрите места, открытые весь день.", next:"Следующее", reset:"Сбросить фильтр", prog:"Программа дня", soon:"День уточняется",
+ rev:"Обзор дня", revT:d=>`Все события за ${d} в одном сообщении: готово для отправки в Telegram или WhatsApp.`, revB:"Скопировать обзор", now:", сегодня", noneW:"Утвержденных событий нет.", days:"Памятные даты",
+ openM:"Открыть календарь месяца", noM:"На этот месяц события пока не объявлены.", more:x=>`Театр, концерты, матчи: еще ${TX.ru.n(x)}`,
+ rulesT:"Правила отбора", rules:["У каждого события есть прямая ссылка на источник. Сообщения без ссылки в календарь не попадают.","Если данные расходятся, приоритет у официального источника и сайта площадки, а расхождение указывается в карточке.","Отметка «Бесплатно» ставится, только если о свободном входе сказано в источнике или площадка открыта для всех.","Если место или время не объявлены, событие получает отметку «Место уточняется» или «Время уточняется».","События без точной даты стоят в разделе «День уточняется» и не входят в подсчет по дням. Сроки ежегодных событий даны по датам 2026 года.","Юбилеи рассчитаны по дате рождения или основания. Мероприятия к ним добавляются отдельно, когда их объявят."],
+ leadW:"Чем выше вершина, тем больше событий в этот день. Нажмите на день, чтобы увидеть подробности.", h1M:"План на месяц", leadM:"Выберите день, и откроются все его события.", leadY:"Крупные события года. Чем выше вершина, тем больше событий намечено на этот месяц.", leadS:"Календарь собирается из открытых объявлений этих источников.",
+ icsOk:"Файл для календаря загружен", shareOk:"Текст о событии скопирован", revOk:"Обзор скопирован", close:"Закрыть",
+ upd:(u,h,a,b)=>`Последнее обновление: ${u}, ${h}. Период: ${a} – ${b}`
+}};
+const DR = {"Алатау":"Алатауский","Алмалы":"Алмалинский","Әуезов":"Ауэзовский","Бостандық":"Бостандыкский","Жетісу":"Жетысуский","Медеу":"Медеуский","Наурызбай":"Наурызбайский","Түрксіб":"Турксибский"};
+/* орысша деректер: аудармасы data/ru.js файлынан алынады */
+const ruUrl = u => u.replace("ticketon.kz/kz/","ticketon.kz/").replace("https://www.almaty.art/","https://www.almaty.art/ru/").replace(/(\/press\/(?:news|events)\/1\?lang=)kk$/,"$1ru");
+const ruItem = e => { const {h,...x}=R.e[e.id]||{}; return {...e,...x,...(h?{on:{...e.on,h}}:{}),src:e.src.map(([n,u])=>[R.s[n]||n,ruUrl(u)])}; };
+const RU = {...KK, events:KK.events.map(ruItem), plans:KK.plans.map(ruItem), marks:KK.marks.map(m=>({...m,t:R.m[m.t]||m.t,u:ruUrl(m.u)})), notices:{...KK.notices,...R.n}, venues:Object.fromEntries(Object.entries(KK.venues).map(([k,v])=>[k,{...v,...R.v[k]}])), sources:KK.sources.map(s=>({...s,...R.p[s.u],u:ruUrl(s.u)}))};
+let LANG, X, D, MON, MS, DOW, DS, CAT, KIND, WAIT, MK;
+function setLang(l){ LANG=l; X=TX[l]; D=l==="ru"?RU:KK; ({MON,MS,DOW,DS,CAT,KIND,WAIT,MK}=X); }
+const saved = () => { try { return localStorage.getItem("til"); } catch { return null; } };
+setLang((new URLSearchParams(location.search).get("lang")||saved())==="ru" ? "ru" : "kk");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- күндер: барлық есеп Алматы уақытымен (UTC+5) ---------- */
@@ -23,7 +80,7 @@ const q = new URLSearchParams(location.search);
 const nowAlm = () => q.get("now") ? new Date(q.get("now")+":00Z") : new Date(Date.now()+5*36e5);
 const today = () => key(nowAlm());
 const clock = () => nowAlm().toISOString().slice(11,16);
-const [MIN,MAX] = D.range, YEAR = MAX.slice(0,4);
+const [MIN,MAX] = KK.range, YEAR = MAX.slice(0,4);
 const yr = k => k.slice(0,4)===today().slice(0,4) ? "" : k.slice(0,4);
 const span = ([a,b]) => a===b ? fmt(a) : a.slice(0,7)===b.slice(0,7) ? `${+a.slice(8)}-${fmt(b)}` : `${fmt(a)} – ${fmt(b)}`;
 const clamp = k => k < MIN ? MIN : k > MAX ? MAX : k;
@@ -37,8 +94,8 @@ const main_ = k => [...timed(k), ...multi(k)];
 const windows = k => D.plans.filter(e => e.w && e.w[0]<=k && k<=e.w[1] && pass(e));
 const marks = (a,b=a) => D.marks.filter(m => m.d<=b && a<=(m.to||m.d));
 const openOn = k => D.events.filter(e => e.on && e.on.from<=k && k<=e.on.to && !(e.on.off||[]).includes(wd(k)) && pass(e));
-const cost = e => e.price ? `${e.price.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")}\u00a0₸-ден` : "Бағасын нақтылаңыз";
-const price = e => e.st ? "" : e.pt ? esc(e.pt) : e.free ? '<span class="tag">Тегін</span>' : e.price ? `${e.price.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")}\u00a0₸-ден` : "Бағасын нақтылаңыз";
+const cost = e => e.price ? X.from(e.price.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")) : X.ask;
+const price = e => e.st ? "" : e.pt ? esc(e.pt) : e.free ? `<span class="tag">${X.free}</span>` : e.price ? X.from(e.price.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")) : X.ask;
 
 /* ---------- графика: алма ішіндегі белгі және Алатау сілемі ---------- */
 const G = {
@@ -97,36 +154,36 @@ function ridge(){
   const order=[...pk].sort((a,b)=>(a.k===S.day)-(b.k===S.day)||b.h-a.h);
   const sel=pk.find(p=>p.k===S.day), old=el.querySelector(".mark"), pos=old&&[old.style.left,old.style.top];
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${far}${order.map(draw).join("")}</svg>`+
-    pk.map(p=>year?`<button class="peak lit yr" style="left:${p.i*cw}px;width:${cw}px" data-ym="${p.k}" aria-label="${MON[p.i]}: ${n[p.i]} ірі іс-шара"><span class="num" style="top:${base-p.h-22}px">${n[p.i]||""}</span><span class="lab"><b>${MS[p.i]}</b></span></button>`:`<button class="peak${S.view==="week"?" lit":""}" style="left:${p.i*cw}px;width:${cw}px" data-day="${p.k}" aria-pressed="${p.k===S.day&&S.view==="day"}" ${out(p.k)?"disabled":""} aria-label="${fmt(p.k)}, ${DOW[wd(p.k)]}: ${n[p.i]} іс-шара"><span class="num" style="top:${base-p.h-22}px">${p.k===S.day&&S.view==="day"||!n[p.i]?"":n[p.i]}</span><span class="lab">${DS[wd(p.k)]}<b>${+p.k.slice(8)}</b></span></button>`).join("")+
+    pk.map(p=>year?`<button class="peak lit yr" style="left:${p.i*cw}px;width:${cw}px" data-ym="${p.k}" aria-label="${X.NOM[p.i]}: ${X.big(n[p.i])}"><span class="num" style="top:${base-p.h-22}px">${n[p.i]||""}</span><span class="lab"><b>${MS[p.i]}</b></span></button>`:`<button class="peak${S.view==="week"?" lit":""}" style="left:${p.i*cw}px;width:${cw}px" data-day="${p.k}" aria-pressed="${p.k===S.day&&S.view==="day"}" ${out(p.k)?"disabled":""} aria-label="${fmt(p.k)}, ${DOW[wd(p.k)]}: ${X.n(n[p.i])}"><span class="num" style="top:${base-p.h-22}px">${p.k===S.day&&S.view==="day"||!n[p.i]?"":n[p.i]}</span><span class="lab">${DS[wd(p.k)]}<b>${+p.k.slice(8)}</b></span></button>`).join("")+
     (S.view==="day"?`<div class="mark" style="left:${pos?pos[0]:sel.cx+"px"};top:${pos?pos[1]:base-sel.h+"px"}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><b>${n[sel.i]}</b></div>`:"")+
-    (year?"":`<button class="wk prev" data-week="-7" aria-label="Алдыңғы апта" ${m<=MIN?"disabled":""}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="wk next" data-week="7" aria-label="Келесі апта" ${add(m,7)>MAX?"disabled":""}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`);
+    (year?"":`<button class="wk prev" data-week="-7" aria-label="${X.prevW}" ${m<=MIN?"disabled":""}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="wk next" data-week="7" aria-label="${X.nextW}" ${add(m,7)>MAX?"disabled":""}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`);
   const mk=el.querySelector(".mark"); if(mk) requestAnimationFrame(()=>{ mk.style.left=sel.cx+"px"; mk.style.top=base-sel.h+"px"; });
 }
 
 /* ---------- карточка ---------- */
-const later = (e,k) => { const ds=Object.keys(e.s||{}).filter(x=>x!==k&&x>=today()); return ds.length ? `<p class="more">Басқа күндері: ${[...new Set(ds.map(x=>x.slice(0,7)))].map(m=>ds.filter(x=>x.startsWith(m)).map(x=>+x.slice(8)).join(", ")+" "+MON[+m.slice(5)-1]).join("; ")}</p>` : ""; };
+const later = (e,k) => { const ds=Object.keys(e.s||{}).filter(x=>x!==k&&x>=today()); return ds.length ? `<p class="more">${X.other}: ${[...new Set(ds.map(x=>x.slice(0,7)))].map(m=>ds.filter(x=>x.startsWith(m)).map(x=>+x.slice(8)).join(", ")+" "+MON[+m.slice(5)-1]).join("; ")}</p>` : ""; };
 function card(e,k){
-  const v=D.venues[e.v], ts=e.s?e.s[k]:null, isToday=k===today(), last=ts&&ts[ts.length-1], big=e.r?(e.r[0].slice(0,7)===e.r[1].slice(0,7)?[e.r[0]===e.r[1]?+e.r[0].slice(8):`${+e.r[0].slice(8)}-${+e.r[1].slice(8)}`,MON[+e.r[0].slice(5,7)-1]]:[fmt(e.r[0]),"– "+fmt(e.r[1])]):e.st?[MS[+e.mo.slice(5)-1]+".",e.mo.slice(0,4)]:null;
+  const v=D.venues[e.v], ts=e.s?e.s[k]:null, isToday=k===today(), last=ts&&ts[ts.length-1], big=e.r?(e.r[0].slice(0,7)===e.r[1].slice(0,7)?[e.r[0]===e.r[1]?+e.r[0].slice(8):`${+e.r[0].slice(8)}-${+e.r[1].slice(8)}`,MON[+e.r[0].slice(5,7)-1]]:[fmt(e.r[0]),"– "+fmt(e.r[1])]):e.st?[MS[+e.mo.slice(5)-1]+(LANG==="kk"?".":""),e.mo.slice(0,4)]:null;
   const mins=t=>+t.slice(0,2)*60+ +t.slice(3), c=mins(clock());
   const past=(e.st?e.mo<today().slice(0,7):(e.r?e.r[1]:k)<today())||(isToday&&ts&&c>mins(last)+120), live=isToday&&ts&&ts.some(t=>c>=mins(t)&&c<=mins(t)+120);
-  const map=v.a?`<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.m||[v.n,v.a!==v.n?v.a:"","Алматы"].filter(Boolean).join(", "))}">Картадан көру</a>`:"";
+  const map=v.a?`<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.m||[v.n,v.a!==v.n?v.a:"","Алматы"].filter(Boolean).join(", "))}">${X.map}</a>`:"";
   return `<article class="card ${e.c}${past?" past":""}" data-id="${e.id}">
-  <div class="art">${art(e)}<div class="time">${ts?ts[0]:big?big[0]:"Ашық"}${big?`<small>${big[1]}</small>`:ts&&ts.length>1?`<small>${ts.slice(1).join(", ")}</small>`:""}</div></div>
-  <div class="in"><div class="meta"><span class="cat">${CAT[e.c]}</span>${live?'<span class="state">Қазір өтіп жатыр</span>':past?'<span class="state">Өтіп кетті</span>':""}${e.st?`<span class="tag wait">${WAIT[e.st]}</span>`:e.r&&!past?`<span class="tag wait">${e.tbc?"Орны мен уақыты":"Уақыты"} нақтыланады</span>`:e.tbc?'<span class="tag wait">Орны нақтыланады</span>':""}${e.st?"":`<span>${price(e)}</span>`}${e.age?`<span>${e.age}</span>`:""}</div>
+  <div class="art">${art(e)}<div class="time">${ts?ts[0]:big?big[0]:X.open}${big?`<small>${big[1]}</small>`:ts&&ts.length>1?`<small>${ts.slice(1).join(", ")}</small>`:""}</div></div>
+  <div class="in"><div class="meta"><span class="cat">${CAT[e.c]}</span>${live?`<span class="state">${X.live}</span>`:past?`<span class="state">${X.past}</span>`:""}${e.st?`<span class="tag wait">${WAIT[e.st]}</span>`:e.r&&!past?`<span class="tag wait">${e.tbc?X.wBoth:X.wTime}</span>`:e.tbc?`<span class="tag wait">${X.wPlace}</span>`:""}${e.st?"":`<span>${price(e)}</span>`}${e.age?`<span>${e.age}</span>`:""}</div>
   <h3>${esc(e.t)}</h3>
-  <div class="where">${esc(v.n)}${v.a&&v.a!==v.n?`<br><span>${esc(v.a)}${v.d?`, ${v.d} ауданы`:""}</span>`:v.d?`<br><span>${v.d} ауданы</span>`:""}</div>
-  ${e.on?`<div class="where"><span>Жұмыс уақыты: ${esc(e.on.h)}${e.on.to<MAX?`<br>${fmt(e.on.to).replace(/\S+$/,MD[+e.on.to.slice(5,7)-1])} дейін`:""}</span></div>`:""}${e.st?`<div class="where"><span>${e.w?"Аралығы":"Мерзімі"}: ${esc(e.lab)}</span></div>`:""}
+  <div class="where">${esc(v.n)}${v.a&&v.a!==v.n?`<br><span>${esc(v.a)}${v.d?`, ${X.dist(v.d)}`:""}</span>`:v.d?`<br><span>${X.dist(v.d)}</span>`:""}</div>
+  ${e.on?`<div class="where"><span>${X.hours}: ${esc(e.on.h)}${e.on.to<MAX?`<br>${X.until(e.on.to)}`:""}</span></div>`:""}${e.st?`<div class="where"><span>${e.w?X.window:X.term}: ${esc(e.lab)}</span></div>`:""}
   <p class="desc">${esc(e.desc)}</p>${e.note?`<p class="note">${esc(e.note)}</p>`:""}${e.s?later(e,k):""}
-  <div class="acts"><span class="src">Дереккөз: ${e.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(", ")}</span>
-  ${(ts||e.r)&&!past?`<button class="lnk" data-ics="${e.id}" data-k="${k}">Күнтізбеге қосу</button>`:""}${map}<button class="lnk" data-share="${e.id}" data-k="${k}">Бөлісу</button></div></div></article>`;
+  <div class="acts"><span class="src">${X.src}: ${e.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(", ")}</span>
+  ${(ts||e.r)&&!past?`<button class="lnk" data-ics="${e.id}" data-k="${k}">${X.ics}</button>`:""}${map}<button class="lnk" data-share="${e.id}" data-k="${k}">${X.share}</button></div></div></article>`;
 }
-const row = (e,k) => `<button class="row ${e.c}" data-open="${e.id}" data-k="${k}"><span class="t">${e.s?e.s[k][0]:"–"}</span>${apple(e)}<span class="n"><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}${e.r?`. ${e.r[0]===e.r[1]?"Уақыты":span(e.r)+", уақыты"} нақтыланады`:""}</span></span><span class="p">${price(e)}</span></button>`;
-const openRow = (e,k) => `<button class="open ${e.c}" data-open="${e.id}" data-k="${k}">${apple(e)}<span><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}<br>${esc(e.on.h)}</span>${e.free?'<span class="tag">Тегін</span>':""}</span></button>`;
+const row = (e,k) => `<button class="row ${e.c}" data-open="${e.id}" data-k="${k}"><span class="t">${e.s?e.s[k][0]:"–"}</span>${apple(e)}<span class="n"><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}${e.r?`. ${e.r[0]===e.r[1]?X.wTime:X.rowT(span(e.r))}`:""}</span></span><span class="p">${price(e)}</span></button>`;
+const openRow = (e,k) => `<button class="open ${e.c}" data-open="${e.id}" data-k="${k}">${apple(e)}<span><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}<br>${esc(e.on.h)}</span>${e.free?`<span class="tag">${X.free}</span>`:""}</span></button>`;
 const planRow = e => `<button class="open ${e.c}" data-open="${e.id}" data-k="${e.w?e.w[0]:e.mo+"-01"}">${apple(e)}<span><b>${esc(e.t)}</b><span>${esc(e.lab)}</span></span></button>`;
-const markList = a => `<ul class="marks">${a.map(m=>`<li class="${m.k}"><b>${m.to?span([m.d,m.to]):fmt(m.d)}</b><span>${esc(m.t)}${m.k==="h"?' <i>мемлекеттік мереке</i>':""} <a href="${esc(m.u)}" target="_blank" rel="noopener" aria-label="Дереккөз: ${esc(m.t)}">дереккөз</a></span></li>`).join("")}</ul>`;
+const markList = a => `<ul class="marks">${a.map(m=>`<li class="${m.k}"><b>${m.to?span([m.d,m.to]):fmt(m.d)}</b><span>${esc(m.t)}${m.k==="h"?` <i>${X.hol}</i>`:""} <a href="${esc(m.u)}" target="_blank" rel="noopener" aria-label="${X.src}: ${esc(m.t)}">${X.src1}</a></span></li>`).join("")}</ul>`;
 /* жыл бағдарламасы: ірі іс-шаралар мен күні нақтыланатын жоспарлар */
 const program = ym => {
-  const o=[]; for(const e of D.events){ if(!e.key||!pass(e)) continue; const ds=e.s&&Object.keys(e.s).sort(), a=e.r?e.r[0]:ds?ds[0]:e.on.from<YEAR+"-01-01"?YEAR+"-01-01":e.on.from; if(a.slice(0,7)!==ym) continue; o.push({e,a,k:e.on?(clamp(today())>a?clamp(today()):add(a,1)):a,lab:e.r?span(e.r):ds?span([ds[0],ds[ds.length-1]]):fmt(e.on.to).replace(/\S+$/,MD[+e.on.to.slice(5,7)-1])+" дейін"}); }
+  const o=[]; for(const e of D.events){ if(!e.key||!pass(e)) continue; const ds=e.s&&Object.keys(e.s).sort(), a=e.r?e.r[0]:ds?ds[0]:e.on.from<YEAR+"-01-01"?YEAR+"-01-01":e.on.from; if(a.slice(0,7)!==ym) continue; o.push({e,a,k:e.on?(clamp(today())>a?clamp(today()):add(a,1)):a,lab:e.r?span(e.r):ds?span([ds[0],ds[ds.length-1]]):X.until(e.on.to)}); }
   for(const e of D.plans) if(e.mo===ym&&pass(e)) o.push({e,a:e.w?e.w[0]:"9",k:e.w?e.w[0]:ym+"-01",lab:e.lab});
   return o.sort((x,y)=>x.a.localeCompare(y.a));
 };
@@ -135,15 +192,14 @@ const filtered = () => S.cat||S.free||S.kids||S.d;
 /* ---------- қысқаша шолу ---------- */
 const all = (k,f) => { const s={...S}; Object.assign(S,{cat:"",free:false,kids:false,d:""}); const r=f(k); Object.assign(S,s); return r; };
 function summary(k){
-  const t=timed(k), m=multi(k), o=openOn(k), n=t.length+m.length, fr=[...t,...m,...o].filter(e=>e.free).length, w=k===today()?"Бүгін қалада":k===add(today(),1)?"Ертең қалада":"Бұл күні қалада";
-  if(!n) return `${w} бекітілген іс-шара әзірге жоқ.${o.length?` Күні бойы ашық орындар: ${o.length}, оның ішінде тегіні: ${o.filter(e=>e.free).length}.`:""}`;
-  return `${w} ${n} іс-шара өтеді${t.length?`, алғашқысы ${t[0].s[k][0]}-${t[0].s[k][0].endsWith("30")?"да":"де"} басталады`:""}.${o.length?` Күні бойы ашық тағы ${o.length} орын бар.`:""}${fr?` Тегін кіруге болатыны: ${fr}.`:""}`;
+  const t=timed(k), m=multi(k), o=openOn(k), n=t.length+m.length, fr=[...t,...m,...o].filter(e=>e.free).length, w=k===today()?X.inToday:k===add(today(),1)?X.inTmr:X.inDay;
+  return n ? X.sum(w,n,t.length?t[0].s[k][0]:"",o.length,fr) : X.none(w,o.length,o.filter(e=>e.free).length);
 }
 function digest(k){
-  const t=all(k,main_), o=all(k,openOn), mk=marks(k), L=[`${k===today()?"Бүгін Алматыда":"Алматыда"}: ${fmt(k)}, ${DOW[wd(k)]}`,...mk.map(m=>`${MK[m.k]}: ${m.t}`),""];
-  const p=e=>e.pt?e.pt:e.free?"Тегін":cost(e);
-  for(const c of ["youth","culture","sport"]){ const a=t.filter(e=>e.c===c); if(!a.length) continue; L.push(CAT[c].toUpperCase()); for(const e of a) L.push(`${e.s?e.s[k].join(", "):span(e.r)} – ${e.t}. ${D.venues[e.v].n}. ${p(e).replace(/\u00a0/g," ")}.`,`Дереккөз: ${e.src[0][1]}`); L.push(""); }
-  if(o.length){ L.push("КҮНІ БОЙЫ АШЫҚ"); for(const e of o) L.push(`${e.t}. ${D.venues[e.v].n}${e.free?". Тегін":""}.`); }
+  const t=all(k,main_), o=all(k,openOn), mk=marks(k), L=[`${k===today()?X.dToday:X.dDay}: ${fmt(k)}, ${DOW[wd(k)]}`,...mk.map(m=>`${MK[m.k]}: ${m.t}`),""];
+  const p=e=>e.pt?e.pt:e.free?X.free:cost(e);
+  for(const c of ["youth","culture","sport"]){ const a=t.filter(e=>e.c===c); if(!a.length) continue; L.push(CAT[c].toUpperCase()); for(const e of a) L.push(`${e.s?e.s[k].join(", "):span(e.r)} – ${e.t}. ${D.venues[e.v].n}. ${p(e)[0].toUpperCase()+p(e).slice(1).replace(/\u00a0/g," ")}.`,`${X.src}: ${e.src[0][1]}`); L.push(""); }
+  if(o.length){ L.push(X.allDay.toUpperCase()); for(const e of o) L.push(`${e.t}. ${D.venues[e.v].n}${e.free?". "+X.free:""}.`); }
   return L.join("\n").trim();
 }
 const nextDay = k => { for(let d=add(k,1);d<=MAX;d=add(d,1)){ const a=main_(d); if(a.length) return [d,a[0]]; } };
@@ -151,38 +207,38 @@ const nextDay = k => { for(let d=add(k,1);d<=MAX;d=add(d,1)){ const a=main_(d); 
 /* ---------- көріністер ---------- */
 function viewDay(){
   const k=S.day, t=main_(k), o=openOn(k), nt=D.notices[k], mk=marks(k), pw=windows(k), nx=t.length?null:nextDay(k);
-  const empty=`<div class="empty"><p>${filtered()?"Таңдалған сүзгіге сай уақыты белгіленген іс-шара жоқ.":"Бұл күнге бекітілген іс-шара әзірге жоқ."} ${o.length?"Күні бойы ашық орындарды қараңыз.":""}</p>${nx?`<button class="btn alt" data-day="${nx[0]}">Келесісі: ${fmt(nx[0])}, ${esc(nx[1].t)}</button> `:""}${filtered()?'<button class="btn" data-reset>Сүзгіні тазарту</button>':""}</div>`;
-  main.innerHTML=`<div class="cols"><section><h2>Күн бағдарламасы</h2>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}. <a href="${esc(m.u)}" target="_blank" rel="noopener">Дереккөз</a></p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}<div class="list">${t.map(e=>card(e,k)).join("")||(nt&&!filtered()?"":empty)}</div></section>
-  <aside class="side">${o.length?`<section><h2>Күні бойы ашық</h2>${o.map(e=>openRow(e,k)).join("")}</section>`:""}${pw.length?`<section><h2>Күні нақтыланады</h2>${pw.map(planRow).join("")}</section>`:""}
-  <section class="digest"><h2>Күн шолуы</h2><p>${fmt(k)} күнінің барлық іс-шарасы бір хабарламада: Telegram немесе WhatsApp арқылы жіберуге дайын.</p><button class="btn" data-digest="${k}">Шолуды көшіру</button></section></aside></div>`;
+  const empty=`<div class="empty"><p>${filtered()?X.noF:X.no} ${o.length?X.seeOpen:""}</p>${nx?`<button class="btn alt" data-day="${nx[0]}">${X.next}: ${fmt(nx[0])}, ${esc(nx[1].t)}</button> `:""}${filtered()?`<button class="btn" data-reset>${X.reset}</button>`:""}</div>`;
+  main.innerHTML=`<div class="cols"><section><h2>${X.prog}</h2>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}. <a href="${esc(m.u)}" target="_blank" rel="noopener">${X.src}</a></p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}<div class="list">${t.map(e=>card(e,k)).join("")||(nt&&!filtered()?"":empty)}</div></section>
+  <aside class="side">${o.length?`<section><h2>${X.allDay}</h2>${o.map(e=>openRow(e,k)).join("")}</section>`:""}${pw.length?`<section><h2>${X.soon}</h2>${pw.map(planRow).join("")}</section>`:""}
+  <section class="digest"><h2>${X.rev}</h2><p>${X.revT(fmt(k))}</p><button class="btn" data-digest="${k}">${X.revB}</button></section></aside></div>`;
 }
 function viewWeek(){
   const m=monday(S.day); let h="";
   for(let i=0;i<7;i++){ const k=add(m,i); if(k<MIN||k>MAX) continue; const t=main_(k), nt=D.notices[k], mk=marks(k);
-    h+=`<section class="dayblock${k===today()?" now":""}"><button class="dhead" data-day="${k}"><b>${fmt(k)}</b><span>${DOW[wd(k)]}${k===today()?", бүгін":""}</span></button><div>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}</p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}${t.map(e=>row(e,k)).join("")||(nt?"":'<p class="more">Бекітілген іс-шара жоқ.</p>')}</div></section>`; }
+    h+=`<section class="dayblock${k===today()?" now":""}"><button class="dhead" data-day="${k}"><b>${fmt(k)}</b><span>${DOW[wd(k)]}${k===today()?X.now:""}</span></button><div>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}</p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}${t.map(e=>row(e,k)).join("")||(nt?"":`<p class="more">${X.noneW}</p>`)}</div></section>`; }
   const pw=D.plans.filter(e=>e.w&&e.w[0]<=add(m,6)&&m<=e.w[1]&&pass(e));
-  main.innerHTML=h+(pw.length?`<section class="dayblock"><div class="dhead"><b>Күні нақтыланады</b></div><div class="plist">${pw.map(planRow).join("")}</div></section>`:"");
+  main.innerHTML=h+(pw.length?`<section class="dayblock"><div class="dhead"><b>${X.soon}</b></div><div class="plist">${pw.map(planRow).join("")}</div></section>`:"");
 }
 function viewMonth(){
   const [y,mo]=S.month.split("-").map(Number), first=`${S.month}-01`, dim=new Date(Date.UTC(y,mo,0)).getUTCDate(), pad=(wd(first)+6)%7;
-  let h=["Дс","Сс","Ср","Бс","Жм","Сн","Жс"].map(x=>`<div class="dow">${x}</div>`).join("");
+  let h=[...DS.slice(1),DS[0]].map(x=>`<div class="dow">${x}</div>`).join("");
   for(let i=0;i<Math.ceil((pad+dim)/7)*7;i++){ const n=i-pad+1; if(n<1||n>dim){ h+='<div class="cell out"></div>'; continue; }
     const k=`${S.month}-${String(n).padStart(2,"0")}`; if(k<MIN||k>MAX){ h+=`<div class="cell out"><span class="d">${n}</span></div>`; continue; }
     const t=timed(k).filter(e=>!e.key), rs=[...multi(k),...timed(k).filter(e=>e.key)], mk=marks(k), hol=mk.some(m=>m.k==="h"), cs=["youth","culture","sport"].map(c=>[c,t.filter(e=>e.c===c).length]).filter(x=>x[1]);
-    h+=`<button class="cell${k===today()?" now":""}${hol||[0,6].includes(wd(k))?" we":""}${mk.length?" mk":""}" data-day="${k}" aria-label="${fmt(k)}: ${t.length+rs.length} іс-шара${mk.map(m=>". "+esc(m.t)).join("")}"><span class="d">${n}</span>${rs.map(e=>`<span class="bar ${e.c}${!e.r||e.r[0]===k?" a":""}${!e.r||e.r[1]===k?" z":""}">${!e.r||e.r[0]===k||wd(k)===1||n===1?esc(e.sh):"&nbsp;"}</span>`).join("")}${cs.map(([c,x])=>`<span class="c ${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>${x}<span>${CAT[c].toLowerCase()}</span></span>`).join("")}${mk.length?`<span class="mk mk-${mk[0].k}">${esc(mk[0].t)}${mk.length>1?` <i>+${mk.length-1}</i>`:""}</span>`:""}</button>`; }
+    h+=`<button class="cell${k===today()?" now":""}${hol||[0,6].includes(wd(k))?" we":""}${mk.length?" mk":""}" data-day="${k}" aria-label="${fmt(k)}: ${X.n(t.length+rs.length)}${mk.map(m=>". "+esc(m.t)).join("")}"><span class="d">${n}</span>${rs.map(e=>`<span class="bar ${e.c}${!e.r||e.r[0]===k?" a":""}${!e.r||e.r[1]===k?" z":""}">${!e.r||e.r[0]===k||wd(k)===1||n===1?esc(e.sh):"&nbsp;"}</span>`).join("")}${cs.map(([c,x])=>`<span class="c ${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>${x}<span>${CAT[c].toLowerCase()}</span></span>`).join("")}${mk.length?`<span class="mk mk-${mk[0].k}">${esc(mk[0].t)}${mk.length>1?` <i>+${mk.length-1}</i>`:""}</span>`:""}</button>`; }
   const pl=D.plans.filter(e=>e.mo===S.month&&pass(e)), ml=marks(first<MIN?MIN:first,`${S.month}-${dim}`);
   const ch='<svg viewBox="0 0 24 24"><path d="';
-  main.innerHTML=`<div class="mhead"><h2>${MON[mo-1][0].toUpperCase()+MON[mo-1].slice(1)} ${y}</h2><button class="wk" data-month="-1" aria-label="Алдыңғы ай" ${S.month<=MIN.slice(0,7)?"disabled":""}>${ch}m15 5-7 7 7 7"/></svg></button><button class="wk" data-month="1" aria-label="Келесі ай" ${S.month>=MAX.slice(0,7)?"disabled":""}>${ch}m9 5 7 7-7 7"/></svg></button></div><div class="cal">${h}</div>${pl.length||ml.length?`<div class="under">${pl.length?`<section><h2>Күні нақтыланады</h2>${pl.map(planRow).join("")}</section>`:""}${ml.length?`<section><h2>Атаулы күндер</h2>${markList(ml)}</section>`:""}</div>`:""}`;
+  main.innerHTML=`<div class="mhead"><h2>${X.NOM[mo-1]} ${y}</h2><button class="wk" data-month="-1" aria-label="${X.prevM}" ${S.month<=MIN.slice(0,7)?"disabled":""}>${ch}m15 5-7 7 7 7"/></svg></button><button class="wk" data-month="1" aria-label="${X.nextM}" ${S.month>=MAX.slice(0,7)?"disabled":""}>${ch}m9 5 7 7-7 7"/></svg></button></div><div class="cal">${h}</div>${pl.length||ml.length?`<div class="under">${pl.length?`<section><h2>${X.soon}</h2>${pl.map(planRow).join("")}</section>`:""}${ml.length?`<section><h2>${X.days}</h2>${markList(ml)}</section>`:""}</div>`:""}`;
 }
 function viewYear(){
   const dated=ym=>D.events.filter(e=>!e.key&&e.s&&pass(e)&&Object.keys(e.s).some(k=>k.startsWith(ym))).length;
-  main.innerHTML=MON.map((mn,i)=>{ const ym=`${YEAR}-${String(i+1).padStart(2,"0")}`, a=program(ym), x=dated(ym), ml=filtered()?[]:marks(ym+"-01",ym+"-31");
-    return `<section class="dayblock yb"><button class="dhead" data-ym="${ym}"><b>${mn[0].toUpperCase()+mn.slice(1)}</b><span>Ай күнтізбесін ашу</span></button><div>${a.map(({e,k,lab})=>`<button class="row yr ${e.c}${e.st?" soft":""}" data-open="${e.id}" data-k="${k}"><span class="t">${esc(lab)}</span>${apple(e)}<span class="n"><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}</span></span><span class="p">${e.st?WAIT[e.st].split(",")[0]:""}</span></button>`).join("")||(x?"":'<p class="more">Бұл айға іс-шара әзірге жарияланбаған.</p>')}
-    ${x?`<button class="btn alt more-m" data-ym="${ym}">Театр, концерт, матч және басқа ${x} іс-шара</button>`:""}${ml.length?markList(ml):""}</div></section>`; }).join("");
+  main.innerHTML=X.NOM.map((mn,i)=>{ const ym=`${YEAR}-${String(i+1).padStart(2,"0")}`, a=program(ym), x=dated(ym), ml=filtered()?[]:marks(ym+"-01",ym+"-31");
+    return `<section class="dayblock yb"><button class="dhead" data-ym="${ym}"><b>${mn}</b><span>${X.openM}</span></button><div>${a.map(({e,k,lab})=>`<button class="row yr ${e.c}${e.st?" soft":""}" data-open="${e.id}" data-k="${k}"><span class="t">${esc(lab)}</span>${apple(e)}<span class="n"><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}</span></span><span class="p">${e.st?WAIT[e.st].split(",")[0]:""}</span></button>`).join("")||(x?"":`<p class="more">${X.noM}</p>`)}
+    ${x?`<button class="btn alt more-m" data-ym="${ym}">${X.more(x)}</button>`:""}${ml.length?markList(ml):""}</div></section>`; }).join("");
 }
 function viewSources(){
   main.innerHTML=`<div class="srcs">${Object.keys(KIND).map(g=>`<section><h2>${KIND[g]}</h2><table>${D.sources.filter(s=>s.k===g).map(s=>`<tr><td><a href="${s.u}" target="_blank" rel="noopener">${esc(s.n)}</a></td><td>${esc(s.w)}</td></tr>`).join("")}</table></section>`).join("")}
-  <section><h2>Іріктеу ережесі</h2><ul><li>Әр іс-шарада дереккөзге тікелей сілтеме болады. Сілтемесі жоқ хабарлама күнтізбеге кірмейді.</li><li>Мәліметтер әртүрлі болса, ресми көз бен өткізу орнының сайты басым саналады, айырмашылығы карточкада жазылады.</li><li>«Тегін» белгісі кіру тегін екені дереккөзде айтылған немесе алаң көпшілікке ашық болғанда ғана қойылады.</li><li>Орны немесе уақыты жарияланбаған іс-шараға «Орны нақтыланады» не «Уақыты нақтыланады» белгісі қойылады.</li><li>Нақты күні жарияланбаған іс-шара «Күні нақтыланады» бөлімінде тұрады және күндік санаққа кірмейді. Жыл сайынғы іс-шараның мерзімі 2026 жылғы күндерімен берілген.</li><li>Мерейтойлар туған немесе құрылған күн бойынша есептелген. Оларға арналған іс-шаралар жарияланғанда бөлек қосылады.</li></ul></section></div>`;
+  <section><h2>${X.rulesT}</h2><ul>${X.rules.map(x=>`<li>${x}</li>`).join("")}</ul></section></div>`;
 }
 function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.dataset.view===S.view&&(S.view!=="day"||S.day===today())?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
@@ -192,11 +248,11 @@ function render(){
   const rv=["day","week","year"].includes(S.view); $("#ridge").hidden=!rv; $("#ridge").style.display=rv?"":"none"; $("#filters").style.display=S.view==="sources"?"none":"";
   $(".hero-in").style.paddingBottom=rv?"":"30px";
   const m=monday(S.day);
-  if(S.view==="day"){ $("#h1").innerHTML=`${fmt(S.day)} <span>${yr(S.day)?yr(S.day)+" ж., ":""}${DOW[wd(S.day)]}</span>`; $("#lead").textContent=all(S.day,summary); viewDay(); }
-  if(S.view==="week"){ { const a=clamp(m), z=clamp(add(m,6)); $("#h1").innerHTML=a.slice(0,7)===z.slice(0,7)?`${+a.slice(8)}-${fmt(z)}${yr(z)?` <span>${yr(z)} ж.</span>`:""}`:`${fmt(a)} <span>– ${fmt(z)}${yr(z)?` ${yr(z)} ж.`:""}</span>`; }; $("#lead").textContent="Шың неғұрлым биік болса, сол күні іс-шара соғұрлым көп. Күнді басып, толығырақ қараңыз."; viewWeek(); }
-  if(S.view==="month"){ $("#h1").innerHTML="Ай жоспары"; $("#lead").textContent="Күнді таңдаңыз, сол күнгі барлық іс-шара ашылады."; viewMonth(); }
-  if(S.view==="year"){ $("#h1").innerHTML=`${YEAR} <span>жыл</span>`; $("#lead").textContent="Жылдың ірі іс-шаралары. Шың неғұрлым биік болса, сол айға белгіленген іс-шара соғұрлым көп."; viewYear(); }
-  if(S.view==="sources"){ $("#h1").innerHTML="Дереккөздер"; $("#lead").textContent="Күнтізбе осы көздердегі ашық хабарландырулардан жиналады."; viewSources(); }
+  if(S.view==="day"){ $("#h1").innerHTML=`${fmt(S.day)} <span>${yr(S.day)?yr(S.day)+` ${X.y}, `:""}${DOW[wd(S.day)]}</span>`; $("#lead").textContent=all(S.day,summary); viewDay(); }
+  if(S.view==="week"){ { const a=clamp(m), z=clamp(add(m,6)); $("#h1").innerHTML=a.slice(0,7)===z.slice(0,7)?`${+a.slice(8)}-${fmt(z)}${yr(z)?` <span>${yr(z)} ${X.y}</span>`:""}`:`${fmt(a)} <span>– ${fmt(z)}${yr(z)?` ${yr(z)} ${X.y}`:""}</span>`; }; $("#lead").textContent=X.leadW; viewWeek(); }
+  if(S.view==="month"){ $("#h1").innerHTML=X.h1M; $("#lead").textContent=X.leadM; viewMonth(); }
+  if(S.view==="year"){ $("#h1").innerHTML=`${YEAR} <span>${X.yw}</span>`; $("#lead").textContent=X.leadY; viewYear(); }
+  if(S.view==="sources"){ $("#h1").innerHTML=X.tabs.sources; $("#lead").textContent=X.leadS; viewSources(); }
   if(rv) ridge();
 }
 function go(view,o={}){ Object.assign(S,{view},o); const h=view==="day"?(S.day===today()?"":"kun/"+S.day):view==="week"?"apta/"+monday(S.day):view==="month"?"ai/"+S.month:view==="year"?"jyl":"derek"; history.pushState(null,"",h?"#"+h:location.pathname+location.search); render(); }
@@ -211,15 +267,16 @@ function ics(e,k){
   const z=(k,t,h)=>{ const d=new Date(`${k}T${t}:00Z`); d.setUTCHours(d.getUTCHours()-5+h); return d.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z"; }, x=s=>s.replace(/[\\;,]/g,"\\$&"), v=D.venues[e.v];
   const fold=l=>{ const o=[]; let c="",n=0; for(const ch of l){ const b=new TextEncoder().encode(ch).length; if(n+b>73){ o.push(c); c=" "; n=1; } c+=ch; n+=b; } o.push(c); return o.join("\r\n"); };
   const dt=k=>k.replace(/-/g,"");
-  const ev=e.r?[["BEGIN:VEVENT",`UID:${e.id}@almaty-kuntizbesi`,`DTSTAMP:${D.updated.replace(/[-:]/g,"")}00Z`,`DTSTART;VALUE=DATE:${dt(e.r[0])}`,`DTEND;VALUE=DATE:${dt(add(e.r[1],1))}`,`SUMMARY:${x(e.t)}`,`LOCATION:${x(v.n+(v.a?", "+v.a:""))}`,`DESCRIPTION:${x(e.desc+" Уақыты нақтыланады. Дереккөз: "+e.src[0][1])}`,`URL:${e.src[0][1]}`,"END:VEVENT"].map(fold).join("\r\n")]:e.s[k].map((t,i)=>["BEGIN:VEVENT",`UID:${e.id}-${k}-${i}@almaty-kuntizbesi`,`DTSTAMP:${D.updated.replace(/[-:]/g,"")}00Z`,`DTSTART:${z(k,t,0)}`,`DTEND:${z(k,t,2)}`,`SUMMARY:${x(e.t)}`,`LOCATION:${x(v.n+(v.a?", "+v.a:""))}`,`DESCRIPTION:${x(e.desc+" Дереккөз: "+e.src[0][1])}`,`URL:${e.src[0][1]}`,"END:VEVENT"].map(fold).join("\r\n"));
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Almaty kuntizbesi//KK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"})); a.download=`${e.id}_${k}.ics`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast("Күнтізбе файлы жүктелді");
+  const ev=e.r?[["BEGIN:VEVENT",`UID:${e.id}@almaty-kuntizbesi`,`DTSTAMP:${D.updated.replace(/[-:]/g,"")}00Z`,`DTSTART;VALUE=DATE:${dt(e.r[0])}`,`DTEND;VALUE=DATE:${dt(add(e.r[1],1))}`,`SUMMARY:${x(e.t)}`,`LOCATION:${x(v.n+(v.a?", "+v.a:""))}`,`DESCRIPTION:${x(e.desc+` ${X.wTime}. ${X.src}: `+e.src[0][1])}`,`URL:${e.src[0][1]}`,"END:VEVENT"].map(fold).join("\r\n")]:e.s[k].map((t,i)=>["BEGIN:VEVENT",`UID:${e.id}-${k}-${i}@almaty-kuntizbesi`,`DTSTAMP:${D.updated.replace(/[-:]/g,"")}00Z`,`DTSTART:${z(k,t,0)}`,`DTEND:${z(k,t,2)}`,`SUMMARY:${x(e.t)}`,`LOCATION:${x(v.n+(v.a?", "+v.a:""))}`,`DESCRIPTION:${x(e.desc+` ${X.src}: `+e.src[0][1])}`,`URL:${e.src[0][1]}`,"END:VEVENT"].map(fold).join("\r\n"));
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Almaty kuntizbesi//KK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"})); a.download=`${e.id}_${k}.ics`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(X.icsOk);
 }
-function share(e,k){ const t=`${e.t}\n${e.st?e.lab+" (күні нақтыланады)":e.r?span(e.r):fmt(k)}${e.s?", "+e.s[k].join(", "):""}\n${D.venues[e.v].n}${D.venues[e.v].a?", "+D.venues[e.v].a:""}\n${e.src[0][1]}`; if(navigator.share&&matchMedia("(pointer:coarse)").matches) navigator.share({text:t}).catch(()=>{}); else copy(t,"Іс-шара туралы мәтін көшірілді"); }
+function share(e,k){ const t=`${e.t}\n${e.st?e.lab+` (${X.soon.toLowerCase()})`:e.r?span(e.r):fmt(k)}${e.s?", "+e.s[k].join(", "):""}\n${D.venues[e.v].n}${D.venues[e.v].a?", "+D.venues[e.v].a:""}\n${e.src[0][1]}`; if(navigator.share&&matchMedia("(pointer:coarse)").matches) navigator.share({text:t}).catch(()=>{}); else copy(t,X.shareOk); }
 const byId=id=>D.events.find(e=>e.id===id)||D.plans.find(e=>e.id===id), dlg=$("#dlg");
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button,a"); if(!b){ if(ev.target===dlg) dlg.close(); return; }
   const d=b.dataset;
   if(d.go){ ev.preventDefault(); go("day",{day:clamp(today())}); scrollTo(0,0); }
+  else if(d.lang){ if(d.lang!==LANG){ setLang(d.lang); try{ localStorage.setItem("til",LANG); }catch{} chrome(); render(); } }
   else if(d.view){ go(d.view,d.view==="day"?{day:clamp(today())}:d.view==="month"?{month:S.day.slice(0,7)}:{}); scrollTo(0,0); }
   else if(d.day){ const c=!b.classList.contains("peak"); go("day",{day:d.day}); if(c) scrollTo(0,0); }
   else if(d.ym){ go("month",{month:d.ym}); scrollTo(0,0); }
@@ -228,15 +285,25 @@ document.addEventListener("click",ev=>{
   else if("cat" in d){ S.cat=d.cat; render(); }
   else if(d.flag){ S[d.flag]=!S[d.flag]; render(); }
   else if("reset" in d){ Object.assign(S,{cat:"",free:false,kids:false,d:""}); render(); }
-  else if(d.open){ dlg.innerHTML=`<button class="close" aria-label="Жабу" data-close><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>${card(byId(d.open),d.k)}`; dlg.showModal(); }
+  else if(d.open){ dlg.innerHTML=`<button class="close" aria-label="${X.close}" data-close><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>${card(byId(d.open),d.k)}`; dlg.showModal(); }
   else if("close" in d) dlg.close();
   else if(d.ics) ics(byId(d.ics),d.k);
   else if(d.share) share(byId(d.share),d.k);
-  else if(d.digest) copy(digest(d.digest),"Шолу көшірілді");
+  else if(d.digest) copy(digest(d.digest),X.revOk);
 });
-$("#district").innerHTML='<option value="">Барлық аудан</option>'+["Алатау","Алмалы","Әуезов","Бостандық","Жетісу","Медеу","Наурызбай","Түрксіб"].map(x=>`<option>${x}</option>`).join("");
 $("#district").addEventListener("change",e=>{ S.d=e.target.value; render(); });
-$("#updated").textContent=`Соңғы жаңарту: ${fmt(D.updated.slice(0,10))} ${D.updated.slice(0,4)} ж., ${D.updated.slice(11,16)}. Кезең: ${fmt(MIN)} ${MIN.slice(0,4)} ж. – ${fmt(MAX)} ${YEAR} ж.`;
+/* беттің тұрақты мәтіндері және тіл ауыстырғыш */
+function chrome(){
+  const full=k=>`${fmt(k)} ${k.slice(0,4)} ${X.y}`, u=new URL(location.href);
+  document.documentElement.lang=LANG; document.title=X.title; $('meta[name="description"]').content=X.about;
+  document.querySelectorAll("[data-t]").forEach(e=>{ e.innerHTML=e.dataset.t.split(".").reduce((o,k)=>o[k],X); });
+  document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",X[e.dataset.a]));
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  $("#district").innerHTML=`<option value="">${X.areas}</option>`+Object.keys(DR).map(d=>`<option value="${d}">${X.opt(d)}</option>`).join("");
+  $("#updated").textContent=X.upd(full(D.updated.slice(0,10)),D.updated.slice(11,16),full(MIN),full(MAX));
+  LANG==="ru"?u.searchParams.set("lang","ru"):u.searchParams.delete("lang"); if(u.href!==location.href) history.replaceState(null,"",u);
+}
+chrome();
 addEventListener("popstate",route); addEventListener("hashchange",route);
 let w=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==w){ w=innerWidth; if(["day","week","year"].includes(S.view)) ridge(); } });
 route();
