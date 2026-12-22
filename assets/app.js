@@ -207,7 +207,7 @@ function summary(k){
 function digest(k){
   const t=all(k,main_), o=all(k,openOn), mk=marks(k), L=[`${k===today()?X.dToday:X.dDay}: ${fmt(k)}, ${DOW[wd(k)]}`,...mk.map(m=>`${MK[m.k]}: ${m.t}`),""];
   const p=e=>e.pt?e.pt:e.free?X.free:cost(e);
-  for(const c of ["youth","culture","sport"]){ const a=t.filter(e=>e.c===c); if(!a.length) continue; L.push(CAT[c].toUpperCase()); for(const e of a) L.push(`${e.s?e.s[k].join(", "):span(e.r)} – ${e.t}. ${D.venues[e.v].n}. ${p(e)[0].toUpperCase()+p(e).slice(1).replace(/\u00a0/g," ")}.`,`${X.src}: ${e.src[0][1]}`); L.push(""); }
+  for(const c of ["culture","sport","youth"]){ const a=t.filter(e=>e.c===c); if(!a.length) continue; L.push(CAT[c].toUpperCase()); for(const e of a) L.push(`${e.s?e.s[k].join(", "):span(e.r)} – ${e.t}. ${D.venues[e.v].n}. ${p(e)[0].toUpperCase()+p(e).slice(1).replace(/\u00a0/g," ")}.`,`${X.src}: ${e.src[0][1]}`); L.push(""); }
   if(o.length){ L.push(X.allDay.toUpperCase()); for(const e of o) L.push(`${e.t}. ${D.venues[e.v].n}${e.free?". "+X.free:""}.`); }
   return L.join("\n").trim();
 }
@@ -234,7 +234,7 @@ function viewMonth(){
   let cnt=0, h=[...DS.slice(1),DS[0]].map(x=>`<div class="dow">${x}</div>`).join("");
   for(let i=0;i<Math.ceil((pad+dim)/7)*7;i++){ const n=i-pad+1; if(n<1||n>dim){ h+='<div class="cell out"></div>'; continue; }
     const k=`${S.month}-${String(n).padStart(2,"0")}`; if(k<MIN||k>MAX){ h+=`<div class="cell out"><span class="d">${n}</span></div>`; continue; }
-    const t=timed(k).filter(e=>!e.key), rs=[...multi(k),...timed(k).filter(e=>e.key)], mk=marks(k), hol=mk.some(m=>m.k==="h"), cs=["youth","culture","sport"].map(c=>[c,t.filter(e=>e.c===c).length]).filter(x=>x[1]);
+    const t=timed(k).filter(e=>!e.key), rs=[...multi(k),...timed(k).filter(e=>e.key)], mk=marks(k), hol=mk.some(m=>m.k==="h"), cs=["culture","sport","youth"].map(c=>[c,t.filter(e=>e.c===c).length]).filter(x=>x[1]);
     cnt+=t.length+rs.length; const bc=[...cs]; for(const e of rs){ const f=bc.find(x=>x[0]===e.c); f?f[1]=f[1]+1:bc.push([e.c,1]); }
     h+=`<button class="cell${k===today()?" now":""}${hol||[0,6].includes(wd(k))?" we":""}${mk.length?" mk":""}" data-day="${k}"${k===today()?' aria-current="date"':""}><span class="d">${n}</span><span class="vh"> ${MON[mo-1]}, </span><span class="wdn">${DOW[wd(k)]}</span><span class="vh">${k===today()?", "+X.today:""}: ${X.n(t.length+rs.length)}.</span>${rs.map(e=>`<span class="bar ${e.c}${!e.r||e.r[0]===k?" a":""}${!e.r||e.r[1]===k?" z":""}${!e.r||e.r[0]===k||wd(k)===1||n===1?"":" cont"}">${T(e.sh)}</span>`).join("")}${cs.map(([c,x])=>`<span class="c ${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>${x}<span> ${CAT[c].toLowerCase()}</span></span>`).join("")}${mk.length?`<span class="mk mk-${mk[0].k}">${esc(mk[0].t)}${mk.length>1?` <i aria-hidden="true">+${mk.length-1}</i><span class="vh">. ${mk.slice(1).map(m=>esc(m.t)).join(". ")}</span>`:""}</span>`:""}</button>`; }
   CNT=cnt; const pl=D.plans.filter(e=>e.mo===S.month&&pass(e)), ml=marks(first<MIN?MIN:first,`${S.month}-${dim}`);

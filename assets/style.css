@@ -232,9 +232,14 @@ footer p{margin:0 0 6px;max-width:80ch}
   .peak .lab{font-size:0.8125rem;bottom:10px}.peak .lab b{font-size:1.125rem}
   .mark{width:50px;height:50px;margin:-47px 0 0 -25px}.mark b{font-size:1.0625rem;inset:12px 0 0}
   .wk{top:6px}.wk.prev{right:64px}.wk.next{right:14px}
-  .filters{padding:10px 0;gap:8px;flex-flow:column nowrap}
-  .chips{overflow-x:auto;max-width:100vw;padding:0 16px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
+  .filters{padding:10px 16px;gap:8px;flex-flow:column nowrap}
+  .chips{display:grid;gap:6px;min-width:0}
+  .chips[role=group]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chips:not([role=group]){grid-template-columns:auto auto minmax(0,1fr)}
+  .chip{justify-content:center;min-width:0;padding:8px 3px;font-size:min(.9375rem,4vw)}
+  .chips:not([role=group]) .chip{padding:8px 13px}
+  .chip svg{display:none}
+  .sel select{width:100%;font-size:min(.9375rem,4vw);padding-left:13px;padding-right:30px;background-position:right 12px center;text-overflow:ellipsis}
   main{padding:26px 16px 44px}
   h2{font-size:1.4375rem}
   .card{grid-template-columns:minmax(0,1fr)}
@@ -366,7 +371,10 @@ html[data-theme] .note{border-left:4px solid var(--fg)!important}
   html[data-fs] .tabs svg{width:28px;height:28px}
   html[data-fs] body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   html[data-a11y] .ridge{padding:4px 16px 22px}
-  html[data-a11y] .chips{flex-wrap:wrap;overflow:visible}
+  html[data-a11y] .chips[role=group],html[data-a11y] .chips:not([role=group]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-a11y] .chip,html[data-a11y] .sel select{font-size:1rem;white-space:normal;line-height:1.2}
+  html[data-a11y] .sel{grid-column:1/-1}
+  html[data-a11y] .filters{position:static}
   html[data-theme] .tabs{border-top:2px solid var(--fg)!important}
   html[data-img] .row{grid-template-columns:50px minmax(0,1fr)}
   html[data-img] .row .p{grid-column:2}
@@ -376,7 +384,12 @@ html[data-theme] .note{border-left:4px solid var(--fg)!important}
   html[data-a11y] .art .fruit{bottom:auto;top:10px;width:54px;height:54px}
   html[data-a11y] .peak{min-width:5.4rem}
 }
-@media (max-width:380px){.brand{font-size:1rem}.brand svg{width:28px;height:28px}}
+@media (max-width:720px){.brand{flex:1 1 0}}
+@media (max-width:380px){.brand{font-size:1rem}.brand svg{width:28px;height:28px}
+  .chip{padding:8px 2px;font-size:min(.9375rem,3.8vw)}
+  .chips:not([role=group]) .chip{padding:8px 9px}
+  .sel select{font-size:min(.9375rem,3.8vw);padding-left:10px;padding-right:24px;background-position:right 9px center}
+}
 @media (max-width:340px){.brand{font-size:.9375rem}.demo{font-size:.75rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.tabs,.filters,.acts .lnk,.digest,.wk{display:none}}
