@@ -30,7 +30,7 @@ kk:{
  rulesT:"Іріктеу ережесі", rules:["Әр іс-шарада дереккөзге тікелей сілтеме болады. Сілтемесі жоқ хабарлама күнтізбеге кірмейді.","Мәліметтер әртүрлі болса, ресми көз бен өткізу орнының сайты басым саналады, айырмашылығы карточкада жазылады.","«Тегін» белгісі кіру тегін екені дереккөзде айтылған немесе алаң көпшілікке ашық болғанда ғана қойылады.","Орны немесе уақыты жарияланбаған іс-шараға «Орны нақтыланады» не «Уақыты нақтыланады» белгісі қойылады.","Нақты күні жарияланбаған іс-шара «Күні нақтыланады» бөлімінде тұрады және күндік санаққа кірмейді. Жыл сайынғы іс-шараның мерзімі 2026 жылғы күндерімен берілген.","Мерейтойлар туған немесе құрылған күн бойынша есептелген. Оларға арналған іс-шаралар жарияланғанда бөлек қосылады."],
  leadW:"Шың неғұрлым биік болса, сол күні іс-шара соғұрлым көп. Күнді басып, толығырақ қараңыз.", h1M:"Ай жоспары", leadM:"Күнді таңдаңыз, сол күнгі барлық іс-шара ашылады.", leadY:"Жылдың ірі іс-шаралары. Шың неғұрлым биік болса, сол айға белгіленген іс-шара соғұрлым көп.", leadS:"Күнтізбе осы көздердегі ашық хабарландырулардан жиналады.",
  a11y:"Нашар көретіндерге", a11yT:"Нашар көретіндерге арналған нұсқа", fsz:"Әріп өлшемі", fs:["Қалыпты","Үлкен","Өте үлкен"], th:"Түсі", ths:["Қалыпты","Ақ фонда қара","Қара фонда сары"], img:"Суреттер", imgs:["Көрсету","Жасыру"], sp:"Әріп аралығы", sps:["Қалыпты","Кең"], back:"Қалыпты нұсқаға қайту", filt:"Сүзгілер",
- found:n=>`Табылды: ${n} іс-шара`, ridgeW:"Апта күндері", ridgeY:"Жыл айлары", today:"бүгін", cats:a=>a.map(([c,x])=>`${CAT[c].toLowerCase()}: ${x}`).join(", "),
+ found:n=>`Табылды: ${n} іс-шара`, leadW2:"Күнді таңдаңыз, сол күннің іс-шаралары ашылады.", leadY2:"Жылдың ірі іс-шаралары айлар бойынша.", ridgeW:"Апта күндері", ridgeY:"Жыл айлары", today:"бүгін", cats:a=>a.map(([c,x])=>`${CAT[c].toLowerCase()}: ${x}`).join(", "),
  icsOk:"Күнтізбе файлы жүктелді", shareOk:"Іс-шара туралы мәтін көшірілді", revOk:"Шолу көшірілді", close:"Жабу",
  upd:(u,h,a,b)=>`Соңғы жаңарту: ${u}, ${h}. Кезең: ${a} – ${b}`
 },
@@ -58,7 +58,7 @@ ru:{
  rulesT:"Правила отбора", rules:["У каждого события есть прямая ссылка на источник. Сообщения без ссылки в календарь не попадают.","Если данные расходятся, приоритет у официального источника и сайта площадки, а расхождение указывается в карточке.","Отметка «Бесплатно» ставится, только если о свободном входе сказано в источнике или площадка открыта для всех.","Если место или время не объявлены, событие получает отметку «Место уточняется» или «Время уточняется».","События без точной даты стоят в разделе «День уточняется» и не входят в подсчет по дням. Сроки ежегодных событий даны по датам 2026 года.","Юбилеи рассчитаны по дате рождения или основания. Мероприятия к ним добавляются отдельно, когда их объявят."],
  leadW:"Чем выше вершина, тем больше событий в этот день. Нажмите на день, чтобы увидеть подробности.", h1M:"План на месяц", leadM:"Выберите день, и откроются все его события.", leadY:"Крупные события года. Чем выше вершина, тем больше событий намечено на этот месяц.", leadS:"Календарь собирается из открытых объявлений этих источников.",
  a11y:"Для слабовидящих", a11yT:"Версия для слабовидящих", fsz:"Размер шрифта", fs:["Обычный","Крупный","Очень крупный"], th:"Цвет", ths:["Обычный","Черным по белому","Желтым по черному"], img:"Изображения", imgs:["Показывать","Скрыть"], sp:"Интервал", sps:["Обычный","Увеличенный"], back:"Вернуть обычную версию", filt:"Фильтры",
- found:n=>`Найдено: ${TX.ru.n(n)}`, ridgeW:"Дни недели", ridgeY:"Месяцы года", today:"сегодня", cats:a=>a.map(([c,x])=>`${CAT[c].toLowerCase()}: ${x}`).join(", "),
+ found:n=>`Найдено: ${TX.ru.n(n)}`, leadW2:"Выберите день, и откроются его события.", leadY2:"Крупные события года по месяцам.", ridgeW:"Дни недели", ridgeY:"Месяцы года", today:"сегодня", cats:a=>a.map(([c,x])=>`${CAT[c].toLowerCase()}: ${x}`).join(", "),
  icsOk:"Файл для календаря загружен", shareOk:"Текст о событии скопирован", revOk:"Обзор скопирован", close:"Закрыть",
  upd:(u,h,a,b)=>`Последнее обновление: ${u}, ${h}. Период: ${a} – ${b}`
 }};
@@ -162,7 +162,7 @@ function ridge(){
   const sel=pk.find(p=>p.k===S.day), old=el.querySelector(".mark"), pos=old&&[old.style.left,old.style.top];
   el.setAttribute("role","group"); el.setAttribute("aria-label",year?X.ridgeY:X.ridgeW);
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${far}${order.map(draw).join("")}</svg>`+
-    pk.map(p=>year?`<button class="peak lit yr" style="left:${p.i*cw}px;width:${cw}px" data-ym="${p.k}"><span class="lab"><b aria-hidden="true">${MS[p.i]}</b><span class="vh">${X.NOM[p.i]},</span></span> <span class="num${n[p.i]?"":" z"}" style="top:${base-p.h-22}px">${n[p.i]}<i class="u"> ${X.big(n[p.i]).replace(/^\d+ /,"")}</i></span></button>`:`<button class="peak${S.view==="week"?" lit":""}" style="left:${p.i*cw}px;width:${cw}px" data-day="${p.k}" aria-pressed="${p.k===S.day&&S.view==="day"}" ${out(p.k)?"disabled":""}><span class="num${n[p.i]?"":" z"}" style="top:${base-p.h-22}px">${n[p.i]}<i class="u"> ${X.n(n[p.i]).replace(/^\d+ /,"")}</i></span><span class="lab">${DS[wd(p.k)]}<b>${+p.k.slice(8)}</b></span></button>`).join("")+
+    pk.map(p=>year?`<button class="peak lit yr" style="left:${p.i*cw}px;width:${cw}px" data-ym="${p.k}"><span class="lab"><b aria-hidden="true">${MS[p.i]}</b><span class="vh">${X.NOM[p.i]},</span></span> <span class="num${n[p.i]?"":" z"}" style="top:${base-p.h-22}px">${n[p.i]}<i class="u"> ${X.big(n[p.i]).replace(/^\d+ /,"")}</i></span></button>`:`<button class="peak${S.view==="week"?" lit":""}" style="left:${p.i*cw}px;width:${cw}px" data-day="${p.k}" aria-pressed="${p.k===S.day&&S.view==="day"}" ${out(p.k)?"disabled":""}><span class="lab"><span aria-hidden="true">${DS[wd(p.k)]}</span><b>${+p.k.slice(8)}</b><span class="vh"> ${MON[+p.k.slice(5,7)-1]}, ${DOW[wd(p.k)]}${p.k===today()?", "+X.today:""},</span></span> <span class="num${n[p.i]?"":" z"}" style="top:${base-p.h-22}px">${n[p.i]}<i class="u"> ${X.n(n[p.i]).replace(/^\d+ /,"")}</i></span></button>`).join("")+
     (S.view==="day"?`<div class="mark" aria-hidden="true" style="left:${pos?pos[0]:sel.cx+"px"};top:${pos?pos[1]:base-sel.h+"px"}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><b>${n[sel.i]}</b></div>`:"")+
     (year?"":`<button class="wk prev" data-week="-7" aria-label="${X.prevW}" ${m<=MIN?"disabled":""}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="wk next" data-week="7" aria-label="${X.nextW}" ${add(m,7)>MAX?"disabled":""}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`);
   const mk=el.querySelector(".mark"); if(mk) requestAnimationFrame(()=>{ mk.style.left=sel.cx+"px"; mk.style.top=base-sel.h+"px"; });
@@ -252,6 +252,7 @@ function viewSources(){
   main.innerHTML=`<div class="srcs">${Object.keys(KIND).map(g=>`<section><h2>${KIND[g]}</h2><table>${D.sources.filter(s=>s.k===g).map(s=>`<tr><td><a href="${s.u}" target="_blank" rel="noopener">${esc(s.n)}</a></td><td>${esc(s.w)}</td></tr>`).join("")}</table></section>`).join("")}
   <section><h2>${X.rulesT}</h2><ul>${X.rules.map(x=>`<li>${x}</li>`).join("")}</ul></section></div>`;
 }
+const flat=()=>document.documentElement.hasAttribute("data-a11y")||document.documentElement.classList.contains("fc");
 function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.dataset.view===S.view&&(S.view!=="day"||S.day===today())?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   document.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===S.cat));
@@ -261,9 +262,9 @@ function render(){
   $(".hero-in").style.paddingBottom=rv?"":"30px";
   const m=monday(S.day);
   if(S.view==="day"){ $("#h1").innerHTML=`${fmt(S.day)} <span>${yr(S.day)?yr(S.day)+` ${X.y}, `:""}${DOW[wd(S.day)]}</span>`; $("#lead").textContent=all(S.day,summary); viewDay(); }
-  if(S.view==="week"){ { const a=clamp(m), z=clamp(add(m,6)); $("#h1").innerHTML=a.slice(0,7)===z.slice(0,7)?`${+a.slice(8)}-${fmt(z)}${yr(z)?` <span>${yr(z)} ${X.y}</span>`:""}`:`${fmt(a)} <span>– ${fmt(z)}${yr(z)?` ${yr(z)} ${X.y}`:""}</span>`; }; $("#lead").textContent=X.leadW; viewWeek(); }
+  if(S.view==="week"){ { const a=clamp(m), z=clamp(add(m,6)); $("#h1").innerHTML=a.slice(0,7)===z.slice(0,7)?`${+a.slice(8)}-${fmt(z)}${yr(z)?` <span>${yr(z)} ${X.y}</span>`:""}`:`${fmt(a)} <span>– ${fmt(z)}${yr(z)?` ${yr(z)} ${X.y}`:""}</span>`; }; $("#lead").textContent=flat()?X.leadW2:X.leadW; viewWeek(); }
   if(S.view==="month"){ $("#h1").innerHTML=X.h1M; $("#lead").textContent=X.leadM; viewMonth(); }
-  if(S.view==="year"){ $("#h1").innerHTML=`${YEAR} <span>${X.yw}</span>`; $("#lead").textContent=X.leadY; viewYear(); }
+  if(S.view==="year"){ $("#h1").innerHTML=`${YEAR} <span>${X.yw}</span>`; $("#lead").textContent=flat()?X.leadY2:X.leadY; viewYear(); }
   if(S.view==="sources"){ $("#h1").innerHTML=X.tabs.sources; $("#lead").textContent=X.leadS; viewSources(); }
   if(rv) ridge();
 }

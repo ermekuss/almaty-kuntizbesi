@@ -57,7 +57,7 @@ h1 span{display:inline-block;font-weight:300;letter-spacing:-.02em}
 .peak .lab{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:500 0.9375rem/1.2 var(--text);color:var(--ink)}
 .peak .lab b{display:block;font:700 1.375rem/1.15 var(--disp)}
 .peak[aria-pressed=true] .lab,.peak.lit .lab{color:#fff}
-.peak .u{display:none}
+.peak .u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .peak[aria-pressed=true] .num,.peak .num.z{clip-path:inset(50%)}
 .peak .num{position:absolute;left:0;right:0;text-align:center;font:600 0.9375rem/1 var(--disp);color:var(--ink2)}
 .peak:hover .num{color:var(--ink)}
@@ -300,7 +300,7 @@ html[data-a11y] .top{flex-wrap:wrap;padding-bottom:12px}
 :is(html[data-a11y],html.fc) .peak .lab{position:static;color:var(--ink)}
 :is(html[data-a11y],html.fc) .peak.lit .lab{color:var(--ink)}
 :is(html[data-a11y],html.fc) .peak .num{position:static;clip-path:none;order:2;color:var(--ink);font-size:.9375rem}
-:is(html[data-a11y],html.fc) .peak .u{display:inline}
+:is(html[data-a11y],html.fc) .peak .u{position:static;width:auto;height:auto;clip-path:none}
 :is(html[data-a11y],html.fc) .peak[aria-pressed=true]{background:var(--ink)}
 :is(html[data-a11y],html.fc) .peak[aria-pressed=true] *{color:#fff}
 :is(html[data-a11y],html.fc) .peak:disabled{opacity:.5}
