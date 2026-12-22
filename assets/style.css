@@ -358,8 +358,8 @@ html[data-theme] .note{border-left:4px solid var(--fg)!important}
   html[data-a11y] .cal .cell .mk{flex-basis:100%;width:auto;height:auto;margin:0;background:none;border-radius:0;font-size:.875rem;line-height:1.3;-webkit-line-clamp:unset}
   html[data-a11y] .cal .cell .mk-h{color:var(--red)}
   .top{flex-wrap:wrap}
-  .tabs button{font-size:min(.72rem,3.4vw);min-width:0}
-  .tabs button span{max-width:100%;overflow-wrap:anywhere}
+  .tabs button{font-size:min(.72rem,2.95vw);min-width:0;padding-left:0;padding-right:0}
+  .tabs button span{white-space:nowrap}
   .dhead{flex-wrap:wrap}
   .mhead{flex-wrap:wrap}
   .srcs td a{overflow-wrap:anywhere}
