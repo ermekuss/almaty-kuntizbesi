@@ -29,6 +29,8 @@ kk:{
  openM:"Ай күнтізбесін ашу", noM:"Бұл айға іс-шара әзірге жарияланбаған.", more:x=>`Театр, концерт, матч және басқа ${x} іс-шара`,
  rulesT:"Іріктеу ережесі", rules:["Әр іс-шарада дереккөзге тікелей сілтеме болады. Сілтемесі жоқ хабарлама күнтізбеге кірмейді.","Мәліметтер әртүрлі болса, ресми көз бен өткізу орнының сайты басым саналады, айырмашылығы карточкада жазылады.","«Тегін» белгісі кіру тегін екені дереккөзде айтылған немесе алаң көпшілікке ашық болғанда ғана қойылады.","Орны немесе уақыты жарияланбаған іс-шараға «Орны нақтыланады» не «Уақыты нақтыланады» белгісі қойылады.","Нақты күні жарияланбаған іс-шара «Күні нақтыланады» бөлімінде тұрады және күндік санаққа кірмейді. Жыл сайынғы іс-шараның мерзімі 2026 жылғы күндерімен берілген.","Мерейтойлар туған немесе құрылған күн бойынша есептелген. Оларға арналған іс-шаралар жарияланғанда бөлек қосылады."],
  leadW:"Шың неғұрлым биік болса, сол күні іс-шара соғұрлым көп. Күнді басып, толығырақ қараңыз.", h1M:"Ай жоспары", leadM:"Күнді таңдаңыз, сол күнгі барлық іс-шара ашылады.", leadY:"Жылдың ірі іс-шаралары. Шың неғұрлым биік болса, сол айға белгіленген іс-шара соғұрлым көп.", leadS:"Күнтізбе осы көздердегі ашық хабарландырулардан жиналады.",
+ a11y:"Нашар көретіндерге", a11yT:"Нашар көретіндерге арналған нұсқа", fsz:"Әріп өлшемі", fs:["Қалыпты","Үлкен","Өте үлкен"], th:"Түсі", ths:["Қалыпты","Ақ фонда қара","Қара фонда сары"], img:"Суреттер", imgs:["Көрсету","Жасыру"], sp:"Әріп аралығы", sps:["Қалыпты","Кең"], back:"Қалыпты нұсқаға қайту", filt:"Сүзгілер",
+ found:n=>`Табылды: ${n} іс-шара`, ridgeW:"Апта күндері", ridgeY:"Жыл айлары", today:"бүгін", cats:a=>a.map(([c,x])=>`${CAT[c].toLowerCase()}: ${x}`).join(", "),
  icsOk:"Күнтізбе файлы жүктелді", shareOk:"Іс-шара туралы мәтін көшірілді", revOk:"Шолу көшірілді", close:"Жабу",
  upd:(u,h,a,b)=>`Соңғы жаңарту: ${u}, ${h}. Кезең: ${a} – ${b}`
 },
@@ -55,6 +57,8 @@ ru:{
  openM:"Открыть календарь месяца", noM:"На этот месяц события пока не объявлены.", more:x=>`Театр, концерты, матчи: еще ${TX.ru.n(x)}`,
  rulesT:"Правила отбора", rules:["У каждого события есть прямая ссылка на источник. Сообщения без ссылки в календарь не попадают.","Если данные расходятся, приоритет у официального источника и сайта площадки, а расхождение указывается в карточке.","Отметка «Бесплатно» ставится, только если о свободном входе сказано в источнике или площадка открыта для всех.","Если место или время не объявлены, событие получает отметку «Место уточняется» или «Время уточняется».","События без точной даты стоят в разделе «День уточняется» и не входят в подсчет по дням. Сроки ежегодных событий даны по датам 2026 года.","Юбилеи рассчитаны по дате рождения или основания. Мероприятия к ним добавляются отдельно, когда их объявят."],
  leadW:"Чем выше вершина, тем больше событий в этот день. Нажмите на день, чтобы увидеть подробности.", h1M:"План на месяц", leadM:"Выберите день, и откроются все его события.", leadY:"Крупные события года. Чем выше вершина, тем больше событий намечено на этот месяц.", leadS:"Календарь собирается из открытых объявлений этих источников.",
+ a11y:"Для слабовидящих", a11yT:"Версия для слабовидящих", fsz:"Размер шрифта", fs:["Обычный","Крупный","Очень крупный"], th:"Цвет", ths:["Обычный","Черным по белому","Желтым по черному"], img:"Изображения", imgs:["Показывать","Скрыть"], sp:"Интервал", sps:["Обычный","Увеличенный"], back:"Вернуть обычную версию", filt:"Фильтры",
+ found:n=>`Найдено: ${TX.ru.n(n)}`, ridgeW:"Дни недели", ridgeY:"Месяцы года", today:"сегодня", cats:a=>a.map(([c,x])=>`${CAT[c].toLowerCase()}: ${x}`).join(", "),
  icsOk:"Файл для календаря загружен", shareOk:"Текст о событии скопирован", revOk:"Обзор скопирован", close:"Закрыть",
  upd:(u,h,a,b)=>`Последнее обновление: ${u}, ${h}. Период: ${a} – ${b}`
 }};
@@ -68,6 +72,9 @@ function setLang(l){ LANG=l; X=TX[l]; D=l==="ru"?RU:KK; ({MON,MS,DOW,DS,CAT,KIND
 const saved = () => { try { return localStorage.getItem("til"); } catch { return null; } };
 setLang((new URLSearchParams(location.search).get("lang")||saved())==="ru" ? "ru" : "kk");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* орысша мәтіндегі қазақша атаулар экраннан оқу бағдарламасы дұрыс айтуы үшін lang="kk" белгісімен беріледі */
+const T = s => LANG==="ru" ? esc(s).replace(/«[^«»]*[әғқңөұүһіӘҒҚҢӨҰҮҺІ][^«»]*»/g, m=>`<span lang="kk">${m}</span>`) : esc(s);
+const ct = e => `<span class="ct">${CAT[e.c]}</span>, `;
 
 /* ---------- күндер: барлық есеп Алматы уақытымен (UTC+5) ---------- */
 const key = d => d.toISOString().slice(0,10);
@@ -129,7 +136,7 @@ const G = {
  fair:'<path d="M12 8.500c-1.300-1.500-3.500-1.700-5-.6-2.200 1.700-2.300 5-.6 8.100 1.400 2.500 3.300 3.700 5.600 2.700 2.300 1 4.200-.2 5.600-2.700 1.700-3.100 1.600-6.400-.6-8.100-1.500-1.100-3.700-.9-5 .6zM12 8.500c0-2 .8-3.700 2.600-4.500"/>',
  lab:'<path d="M10 3h4M10.500 3v6L5 18.500c-.6 1.200.2 2.500 1.500 2.500h11c1.300 0 2.100-1.300 1.500-2.500L13.500 9V3M7.500 15.500h9"/>'
 };
-const apple = (e,cls="") => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/><g transform="translate(26 33) scale(2)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">${G[e.g]||G.music}</g></svg>`;
+const apple = (e,cls="") => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/><g transform="translate(26 33) scale(2)" fill="none" stroke="var(--glyph,#fff)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">${G[e.g]||G.music}</g></svg>`;
 const rnd = s => { let h=2166136261; for (const c of s) h=Math.imul(h^c.charCodeAt(0),16777619); return () => { h=Math.imul(h^h>>>15,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; };
 function art(e){
   const r = rnd(e.id), W=160, H=170, line=(y,a,n)=>{ let p=`M-5 ${H+5}V${y}`; for(let i=0;i<=n;i++){ const x=i*W/n; p+=`L${x.toFixed(0)} ${(y-(i%2? a*(.55+r()*.6) : -a*.15*r())).toFixed(0)}`; } return p+`L${W+5} ${H+5}z`; };
@@ -153,10 +160,11 @@ function ridge(){
     return `<g><path fill="${c1}" d="M${x} ${y}L${P(L)}L${x+w} ${base}L${P(Q.slice().reverse())}z"/><path fill="${c2}" d="M${x} ${y}L${P(mid)}L${P(Q.slice().reverse())}z"/><path fill="#fff" d="${snow}"/></g>`; };
   const order=[...pk].sort((a,b)=>(a.k===S.day)-(b.k===S.day)||b.h-a.h);
   const sel=pk.find(p=>p.k===S.day), old=el.querySelector(".mark"), pos=old&&[old.style.left,old.style.top];
+  el.setAttribute("role","group"); el.setAttribute("aria-label",year?X.ridgeY:X.ridgeW);
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${far}${order.map(draw).join("")}</svg>`+
-    pk.map(p=>year?`<button class="peak lit yr" style="left:${p.i*cw}px;width:${cw}px" data-ym="${p.k}" aria-label="${X.NOM[p.i]}: ${X.big(n[p.i])}"><span class="num" style="top:${base-p.h-22}px">${n[p.i]||""}</span><span class="lab"><b>${MS[p.i]}</b></span></button>`:`<button class="peak${S.view==="week"?" lit":""}" style="left:${p.i*cw}px;width:${cw}px" data-day="${p.k}" aria-pressed="${p.k===S.day&&S.view==="day"}" ${out(p.k)?"disabled":""} aria-label="${fmt(p.k)}, ${DOW[wd(p.k)]}: ${X.n(n[p.i])}"><span class="num" style="top:${base-p.h-22}px">${p.k===S.day&&S.view==="day"||!n[p.i]?"":n[p.i]}</span><span class="lab">${DS[wd(p.k)]}<b>${+p.k.slice(8)}</b></span></button>`).join("")+
-    (S.view==="day"?`<div class="mark" style="left:${pos?pos[0]:sel.cx+"px"};top:${pos?pos[1]:base-sel.h+"px"}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><b>${n[sel.i]}</b></div>`:"")+
-    (year?"":`<button class="wk prev" data-week="-7" aria-label="${X.prevW}" ${m<=MIN?"disabled":""}><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="wk next" data-week="7" aria-label="${X.nextW}" ${add(m,7)>MAX?"disabled":""}><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`);
+    pk.map(p=>year?`<button class="peak lit yr" style="left:${p.i*cw}px;width:${cw}px" data-ym="${p.k}"><span class="lab"><b aria-hidden="true">${MS[p.i]}</b><span class="vh">${X.NOM[p.i]},</span></span> <span class="num${n[p.i]?"":" z"}" style="top:${base-p.h-22}px">${n[p.i]}<i class="u"> ${X.big(n[p.i]).replace(/^\d+ /,"")}</i></span></button>`:`<button class="peak${S.view==="week"?" lit":""}" style="left:${p.i*cw}px;width:${cw}px" data-day="${p.k}" aria-pressed="${p.k===S.day&&S.view==="day"}" ${out(p.k)?"disabled":""}><span class="num${n[p.i]?"":" z"}" style="top:${base-p.h-22}px">${n[p.i]}<i class="u"> ${X.n(n[p.i]).replace(/^\d+ /,"")}</i></span><span class="lab">${DS[wd(p.k)]}<b>${+p.k.slice(8)}</b></span></button>`).join("")+
+    (S.view==="day"?`<div class="mark" aria-hidden="true" style="left:${pos?pos[0]:sel.cx+"px"};top:${pos?pos[1]:base-sel.h+"px"}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg><b>${n[sel.i]}</b></div>`:"")+
+    (year?"":`<button class="wk prev" data-week="-7" aria-label="${X.prevW}" ${m<=MIN?"disabled":""}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="wk next" data-week="7" aria-label="${X.nextW}" ${add(m,7)>MAX?"disabled":""}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`);
   const mk=el.querySelector(".mark"); if(mk) requestAnimationFrame(()=>{ mk.style.left=sel.cx+"px"; mk.style.top=base-sel.h+"px"; });
 }
 
@@ -166,20 +174,20 @@ function card(e,k){
   const v=D.venues[e.v], ts=e.s?e.s[k]:null, isToday=k===today(), last=ts&&ts[ts.length-1], big=e.r?(e.r[0].slice(0,7)===e.r[1].slice(0,7)?[e.r[0]===e.r[1]?+e.r[0].slice(8):`${+e.r[0].slice(8)}-${+e.r[1].slice(8)}`,MON[+e.r[0].slice(5,7)-1]]:[fmt(e.r[0]),"– "+fmt(e.r[1])]):e.st?[MS[+e.mo.slice(5)-1]+(LANG==="kk"?".":""),e.mo.slice(0,4)]:null;
   const mins=t=>+t.slice(0,2)*60+ +t.slice(3), c=mins(clock());
   const past=(e.st?e.mo<today().slice(0,7):(e.r?e.r[1]:k)<today())||(isToday&&ts&&c>mins(last)+120), live=isToday&&ts&&ts.some(t=>c>=mins(t)&&c<=mins(t)+120);
-  const map=v.a?`<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.m||[v.n,v.a!==v.n?v.a:"","Алматы"].filter(Boolean).join(", "))}">${X.map}</a>`:"";
+  const map=v.a?`<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.m||[v.n,v.a!==v.n?v.a:"","Алматы"].filter(Boolean).join(", "))}" aria-label="${X.map}: ${esc(v.n)}">${X.map}</a>`:"";
   return `<article class="card ${e.c}${past?" past":""}" data-id="${e.id}">
   <div class="art">${art(e)}<div class="time">${ts?ts[0]:big?big[0]:X.open}${big?`<small>${big[1]}</small>`:ts&&ts.length>1?`<small>${ts.slice(1).join(", ")}</small>`:""}</div></div>
   <div class="in"><div class="meta"><span class="cat">${CAT[e.c]}</span>${live?`<span class="state">${X.live}</span>`:past?`<span class="state">${X.past}</span>`:""}${e.st?`<span class="tag wait">${WAIT[e.st]}</span>`:e.r&&!past?`<span class="tag wait">${e.tbc?X.wBoth:X.wTime}</span>`:e.tbc?`<span class="tag wait">${X.wPlace}</span>`:""}${e.st?"":`<span>${price(e)}</span>`}${e.age?`<span>${e.age}</span>`:""}</div>
-  <h3>${esc(e.t)}</h3>
+  <h3>${T(e.t)}</h3>
   <div class="where">${esc(v.n)}${v.a&&v.a!==v.n?`<br><span>${esc(v.a)}${v.d?`, ${X.dist(v.d)}`:""}</span>`:v.d?`<br><span>${X.dist(v.d)}</span>`:""}</div>
   ${e.on?`<div class="where"><span>${X.hours}: ${esc(e.on.h)}${e.on.to<MAX?`<br>${X.until(e.on.to)}`:""}</span></div>`:""}${e.st?`<div class="where"><span>${e.w?X.window:X.term}: ${esc(e.lab)}</span></div>`:""}
-  <p class="desc">${esc(e.desc)}</p>${e.note?`<p class="note">${esc(e.note)}</p>`:""}${e.s?later(e,k):""}
+  <p class="desc">${T(e.desc)}</p>${e.note?`<p class="note">${T(e.note)}</p>`:""}${e.s?later(e,k):""}
   <div class="acts"><span class="src">${X.src}: ${e.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(", ")}</span>
-  ${(ts||e.r)&&!past?`<button class="lnk" data-ics="${e.id}" data-k="${k}">${X.ics}</button>`:""}${map}<button class="lnk" data-share="${e.id}" data-k="${k}">${X.share}</button></div></div></article>`;
+  ${(ts||e.r)&&!past?`<button class="lnk" data-ics="${e.id}" data-k="${k}" aria-label="${X.ics}: ${esc(e.t)}">${X.ics}</button>`:""}${map}<button class="lnk" data-share="${e.id}" data-k="${k}" aria-label="${X.share}: ${esc(e.t)}">${X.share}</button></div></div></article>`;
 }
-const row = (e,k) => `<button class="row ${e.c}" data-open="${e.id}" data-k="${k}"><span class="t">${e.s?e.s[k][0]:"–"}</span>${apple(e)}<span class="n"><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}${e.r?`. ${e.r[0]===e.r[1]?X.wTime:X.rowT(span(e.r))}`:""}</span></span><span class="p">${price(e)}</span></button>`;
-const openRow = (e,k) => `<button class="open ${e.c}" data-open="${e.id}" data-k="${k}">${apple(e)}<span><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}<br>${esc(e.on.h)}</span>${e.free?`<span class="tag">${X.free}</span>`:""}</span></button>`;
-const planRow = e => `<button class="open ${e.c}" data-open="${e.id}" data-k="${e.w?e.w[0]:e.mo+"-01"}">${apple(e)}<span><b>${esc(e.t)}</b><span>${esc(e.lab)}</span></span></button>`;
+const row = (e,k) => `<button class="row ${e.c}" data-open="${e.id}" data-k="${k}"><span class="t">${e.s?e.s[k][0]:"–"}</span>${apple(e)}<span class="n"><b>${T(e.t)}</b><span>${ct(e)}${esc(D.venues[e.v].n)}${e.r?`. ${e.r[0]===e.r[1]?X.wTime:X.rowT(span(e.r))}`:""}</span></span><span class="p">${price(e)}</span></button>`;
+const openRow = (e,k) => `<button class="open ${e.c}" data-open="${e.id}" data-k="${k}">${apple(e)}<span><b>${T(e.t)}</b><span>${ct(e)}${esc(D.venues[e.v].n)}<br>${esc(e.on.h)}</span>${e.free?`<span class="tag">${X.free}</span>`:""}</span></button>`;
+const planRow = e => `<button class="open ${e.c}" data-open="${e.id}" data-k="${e.w?e.w[0]:e.mo+"-01"}">${apple(e)}<span><b>${T(e.t)}</b><span>${ct(e)}${esc(e.lab)}</span></span></button>`;
 const markList = a => `<ul class="marks">${a.map(m=>`<li class="${m.k}"><b>${m.to?span([m.d,m.to]):fmt(m.d)}</b><span>${esc(m.t)}${m.k==="h"?` <i>${X.hol}</i>`:""} <a href="${esc(m.u)}" target="_blank" rel="noopener" aria-label="${X.src}: ${esc(m.t)}">${X.src1}</a></span></li>`).join("")}</ul>`;
 /* жыл бағдарламасы: ірі іс-шаралар мен күні нақтыланатын жоспарлар */
 const program = ym => {
@@ -187,6 +195,7 @@ const program = ym => {
   for(const e of D.plans) if(e.mo===ym&&pass(e)) o.push({e,a:e.w?e.w[0]:"9",k:e.w?e.w[0]:ym+"-01",lab:e.lab});
   return o.sort((x,y)=>x.a.localeCompare(y.a));
 };
+let CNT=0;
 const filtered = () => S.cat||S.free||S.kids||S.d;
 
 /* ---------- қысқаша шолу ---------- */
@@ -208,35 +217,38 @@ const nextDay = k => { for(let d=add(k,1);d<=MAX;d=add(d,1)){ const a=main_(d); 
 function viewDay(){
   const k=S.day, t=main_(k), o=openOn(k), nt=D.notices[k], mk=marks(k), pw=windows(k), nx=t.length?null:nextDay(k);
   const empty=`<div class="empty"><p>${filtered()?X.noF:X.no} ${o.length?X.seeOpen:""}</p>${nx?`<button class="btn alt" data-day="${nx[0]}">${X.next}: ${fmt(nx[0])}, ${esc(nx[1].t)}</button> `:""}${filtered()?`<button class="btn" data-reset>${X.reset}</button>`:""}</div>`;
+  CNT=t.length+o.length;
   main.innerHTML=`<div class="cols"><section><h2>${X.prog}</h2>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}. <a href="${esc(m.u)}" target="_blank" rel="noopener">${X.src}</a></p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}<div class="list">${t.map(e=>card(e,k)).join("")||(nt&&!filtered()?"":empty)}</div></section>
   <aside class="side">${o.length?`<section><h2>${X.allDay}</h2>${o.map(e=>openRow(e,k)).join("")}</section>`:""}${pw.length?`<section><h2>${X.soon}</h2>${pw.map(planRow).join("")}</section>`:""}
   <section class="digest"><h2>${X.rev}</h2><p>${X.revT(fmt(k))}</p><button class="btn" data-digest="${k}">${X.revB}</button></section></aside></div>`;
 }
 function viewWeek(){
-  const m=monday(S.day); let h="";
-  for(let i=0;i<7;i++){ const k=add(m,i); if(k<MIN||k>MAX) continue; const t=main_(k), nt=D.notices[k], mk=marks(k);
-    h+=`<section class="dayblock${k===today()?" now":""}"><button class="dhead" data-day="${k}"><b>${fmt(k)}</b><span>${DOW[wd(k)]}${k===today()?X.now:""}</span></button><div>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}</p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}${t.map(e=>row(e,k)).join("")||(nt?"":`<p class="more">${X.noneW}</p>`)}</div></section>`; }
+  const m=monday(S.day); let h=""; CNT=0;
+  for(let i=0;i<7;i++){ const k=add(m,i); if(k<MIN||k>MAX) continue; const t=main_(k), nt=D.notices[k], mk=marks(k); CNT+=t.length;
+    h+=`<section class="dayblock${k===today()?" now":""}"><h2 class="dh"><button class="dhead" data-day="${k}"><b>${fmt(k)}</b><span>${DOW[wd(k)]}${k===today()?X.now:""}</span></button></h2><div>${mk.map(m=>`<p class="daymark ${m.k}"><b>${MK[m.k]}:</b> ${esc(m.t)}</p>`).join("")}${nt?`<p class="notice">${esc(nt)}</p>`:""}${t.map(e=>row(e,k)).join("")||(nt?"":`<p class="more">${X.noneW}</p>`)}</div></section>`; }
   const pw=D.plans.filter(e=>e.w&&e.w[0]<=add(m,6)&&m<=e.w[1]&&pass(e));
-  main.innerHTML=h+(pw.length?`<section class="dayblock"><div class="dhead"><b>${X.soon}</b></div><div class="plist">${pw.map(planRow).join("")}</div></section>`:"");
+  main.innerHTML=h+(pw.length?`<section class="dayblock"><h2 class="dh"><span class="dhead"><b>${X.soon}</b></span></h2><div class="plist">${pw.map(planRow).join("")}</div></section>`:"");
 }
 function viewMonth(){
   const [y,mo]=S.month.split("-").map(Number), first=`${S.month}-01`, dim=new Date(Date.UTC(y,mo,0)).getUTCDate(), pad=(wd(first)+6)%7;
-  let h=[...DS.slice(1),DS[0]].map(x=>`<div class="dow">${x}</div>`).join("");
+  let cnt=0, h=[...DS.slice(1),DS[0]].map(x=>`<div class="dow">${x}</div>`).join("");
   for(let i=0;i<Math.ceil((pad+dim)/7)*7;i++){ const n=i-pad+1; if(n<1||n>dim){ h+='<div class="cell out"></div>'; continue; }
     const k=`${S.month}-${String(n).padStart(2,"0")}`; if(k<MIN||k>MAX){ h+=`<div class="cell out"><span class="d">${n}</span></div>`; continue; }
     const t=timed(k).filter(e=>!e.key), rs=[...multi(k),...timed(k).filter(e=>e.key)], mk=marks(k), hol=mk.some(m=>m.k==="h"), cs=["youth","culture","sport"].map(c=>[c,t.filter(e=>e.c===c).length]).filter(x=>x[1]);
-    h+=`<button class="cell${k===today()?" now":""}${hol||[0,6].includes(wd(k))?" we":""}${mk.length?" mk":""}" data-day="${k}" aria-label="${fmt(k)}: ${X.n(t.length+rs.length)}${mk.map(m=>". "+esc(m.t)).join("")}"><span class="d">${n}</span>${rs.map(e=>`<span class="bar ${e.c}${!e.r||e.r[0]===k?" a":""}${!e.r||e.r[1]===k?" z":""}">${!e.r||e.r[0]===k||wd(k)===1||n===1?esc(e.sh):"&nbsp;"}</span>`).join("")}${cs.map(([c,x])=>`<span class="c ${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>${x}<span>${CAT[c].toLowerCase()}</span></span>`).join("")}${mk.length?`<span class="mk mk-${mk[0].k}">${esc(mk[0].t)}${mk.length>1?` <i>+${mk.length-1}</i>`:""}</span>`:""}</button>`; }
-  const pl=D.plans.filter(e=>e.mo===S.month&&pass(e)), ml=marks(first<MIN?MIN:first,`${S.month}-${dim}`);
+    cnt+=t.length+rs.length; const bc=[...cs]; for(const e of rs){ const f=bc.find(x=>x[0]===e.c); f?f[1]=f[1]+1:bc.push([e.c,1]); }
+    h+=`<button class="cell${k===today()?" now":""}${hol||[0,6].includes(wd(k))?" we":""}${mk.length?" mk":""}" data-day="${k}"${k===today()?' aria-current="date"':""}><span class="d">${n}</span><span class="vh"> ${MON[mo-1]}, </span><span class="wdn">${DOW[wd(k)]}</span><span class="vh">${k===today()?", "+X.today:""}: ${X.n(t.length+rs.length)}.</span>${rs.map(e=>`<span class="bar ${e.c}${!e.r||e.r[0]===k?" a":""}${!e.r||e.r[1]===k?" z":""}${!e.r||e.r[0]===k||wd(k)===1||n===1?"":" cont"}">${T(e.sh)}</span>`).join("")}${cs.map(([c,x])=>`<span class="c ${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#apple"/></svg>${x}<span> ${CAT[c].toLowerCase()}</span></span>`).join("")}${mk.length?`<span class="mk mk-${mk[0].k}">${esc(mk[0].t)}${mk.length>1?` <i aria-hidden="true">+${mk.length-1}</i><span class="vh">. ${mk.slice(1).map(m=>esc(m.t)).join(". ")}</span>`:""}</span>`:""}</button>`; }
+  CNT=cnt; const pl=D.plans.filter(e=>e.mo===S.month&&pass(e)), ml=marks(first<MIN?MIN:first,`${S.month}-${dim}`);
   const ch='<svg viewBox="0 0 24 24"><path d="';
   main.innerHTML=`<div class="mhead"><h2>${X.NOM[mo-1]} ${y}</h2><button class="wk" data-month="-1" aria-label="${X.prevM}" ${S.month<=MIN.slice(0,7)?"disabled":""}>${ch}m15 5-7 7 7 7"/></svg></button><button class="wk" data-month="1" aria-label="${X.nextM}" ${S.month>=MAX.slice(0,7)?"disabled":""}>${ch}m9 5 7 7-7 7"/></svg></button></div><div class="cal">${h}</div>${pl.length||ml.length?`<div class="under">${pl.length?`<section><h2>${X.soon}</h2>${pl.map(planRow).join("")}</section>`:""}${ml.length?`<section><h2>${X.days}</h2>${markList(ml)}</section>`:""}</div>`:""}`;
 }
 function viewYear(){
   const dated=ym=>D.events.filter(e=>!e.key&&e.s&&pass(e)&&Object.keys(e.s).some(k=>k.startsWith(ym))).length;
-  main.innerHTML=X.NOM.map((mn,i)=>{ const ym=`${YEAR}-${String(i+1).padStart(2,"0")}`, a=program(ym), x=dated(ym), ml=filtered()?[]:marks(ym+"-01",ym+"-31");
-    return `<section class="dayblock yb"><button class="dhead" data-ym="${ym}"><b>${mn}</b><span>${X.openM}</span></button><div>${a.map(({e,k,lab})=>`<button class="row yr ${e.c}${e.st?" soft":""}" data-open="${e.id}" data-k="${k}"><span class="t">${esc(lab)}</span>${apple(e)}<span class="n"><b>${esc(e.t)}</b><span>${esc(D.venues[e.v].n)}</span></span><span class="p">${e.st?WAIT[e.st].split(",")[0]:""}</span></button>`).join("")||(x?"":`<p class="more">${X.noM}</p>`)}
+  CNT=0; main.innerHTML=X.NOM.map((mn,i)=>{ const ym=`${YEAR}-${String(i+1).padStart(2,"0")}`, a=program(ym), _c=(CNT+=a.length), x=dated(ym), ml=filtered()?[]:marks(ym+"-01",ym+"-31");
+    return `<section class="dayblock yb"><h2 class="dh"><button class="dhead" data-ym="${ym}"><b>${mn}</b><span>${X.openM}</span></button></h2><div>${a.map(({e,k,lab})=>`<button class="row yr ${e.c}${e.st?" soft":""}" data-open="${e.id}" data-k="${k}"><span class="t">${esc(lab)}</span>${apple(e)}<span class="n"><b>${T(e.t)}</b><span>${ct(e)}${esc(D.venues[e.v].n)}</span></span><span class="p">${e.st?WAIT[e.st].split(",")[0]:""}</span></button>`).join("")||(x?"":`<p class="more">${X.noM}</p>`)}
     ${x?`<button class="btn alt more-m" data-ym="${ym}">${X.more(x)}</button>`:""}${ml.length?markList(ml):""}</div></section>`; }).join("");
 }
 function viewSources(){
+  CNT=-1;
   main.innerHTML=`<div class="srcs">${Object.keys(KIND).map(g=>`<section><h2>${KIND[g]}</h2><table>${D.sources.filter(s=>s.k===g).map(s=>`<tr><td><a href="${s.u}" target="_blank" rel="noopener">${esc(s.n)}</a></td><td>${esc(s.w)}</td></tr>`).join("")}</table></section>`).join("")}
   <section><h2>${X.rulesT}</h2><ul>${X.rules.map(x=>`<li>${x}</li>`).join("")}</ul></section></div>`;
 }
@@ -261,6 +273,8 @@ function route(){ const [a,b]=location.hash.slice(1).split("/"), ok=/^\d{4}-\d\d
   render(); }
 
 /* ---------- әрекеттер ---------- */
+const say=t=>{ const s=$("#sr"); s.textContent=""; clearTimeout(say.t); say.t=setTimeout(()=>{ s.textContent=t; },120); };
+const announce=()=>say(`${$("#h1").textContent}.${CNT>=0?" "+X.found(CNT)+".":""}`);
 const toast=t=>{ const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),2600); };
 async function copy(t,ok){ try{ await navigator.clipboard.writeText(t); }catch{ const a=document.createElement("textarea"); a.value=t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); } toast(ok); }
 function ics(e,k){
@@ -271,10 +285,14 @@ function ics(e,k){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Almaty kuntizbesi//KK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"})); a.download=`${e.id}_${k}.ics`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(X.icsOk);
 }
 function share(e,k){ const t=`${e.t}\n${e.st?e.lab+` (${X.soon.toLowerCase()})`:e.r?span(e.r):fmt(k)}${e.s?", "+e.s[k].join(", "):""}\n${D.venues[e.v].n}${D.venues[e.v].a?", "+D.venues[e.v].a:""}\n${e.src[0][1]}`; if(navigator.share&&matchMedia("(pointer:coarse)").matches) navigator.share({text:t}).catch(()=>{}); else copy(t,X.shareOk); }
-const byId=id=>D.events.find(e=>e.id===id)||D.plans.find(e=>e.id===id), dlg=$("#dlg");
+const byId=id=>D.events.find(e=>e.id===id)||D.plans.find(e=>e.id===id), dlg=$("#dlg"); let opener=null;
+dlg.addEventListener("close",()=>{ if(opener&&opener.isConnected) opener.focus(); opener=null; });
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button,a"); if(!b){ if(ev.target===dlg) dlg.close(); return; }
   const d=b.dataset;
+  if("kz" in d){ const p=$("#kz"), o=p.hidden; p.hidden=!o; document.querySelectorAll("[data-kz]").forEach(x=>x.hasAttribute("aria-expanded")&&x.setAttribute("aria-expanded",o)); if(o) p.querySelector("button[aria-pressed=true]").focus(); else $(".eye").focus(); return; }
+  if(d.set){ if(d.set==="reset") KZ={...KZ0}; else KZ[d.set]=d.v; saveKZ(); applyKZ(); render(); say(d.set==="reset"?X.back:`${b.closest("[role=group]").querySelector("span").textContent}: ${b.textContent}`); return; }
+  const was=JSON.stringify([S,LANG]);
   if(d.go){ ev.preventDefault(); go("day",{day:clamp(today())}); scrollTo(0,0); }
   else if(d.lang){ if(d.lang!==LANG){ setLang(d.lang); try{ localStorage.setItem("til",LANG); }catch{} chrome(); render(); } }
   else if(d.view){ go(d.view,d.view==="day"?{day:clamp(today())}:d.view==="month"?{month:S.day.slice(0,7)}:{}); scrollTo(0,0); }
@@ -285,13 +303,28 @@ document.addEventListener("click",ev=>{
   else if("cat" in d){ S.cat=d.cat; render(); }
   else if(d.flag){ S[d.flag]=!S[d.flag]; render(); }
   else if("reset" in d){ Object.assign(S,{cat:"",free:false,kids:false,d:""}); render(); }
-  else if(d.open){ dlg.innerHTML=`<button class="close" aria-label="${X.close}" data-close><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>${card(byId(d.open),d.k)}`; dlg.showModal(); }
+  else if(d.open){ opener=b; dlg.innerHTML=`<button class="close" aria-label="${X.close}" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>${card(byId(d.open),d.k)}`; dlg.querySelector("h3").id="dlg-t"; dlg.showModal(); }
   else if("close" in d) dlg.close();
   else if(d.ics) ics(byId(d.ics),d.k);
   else if(d.share) share(byId(d.share),d.k);
   else if(d.digest) copy(digest(d.digest),X.revOk);
+  if(JSON.stringify([S,LANG])!==was) announce();
 });
-$("#district").addEventListener("change",e=>{ S.d=e.target.value; render(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#kz").hidden&&!dlg.open){ $(".eye").click(); } });
+$("#district").addEventListener("change",e=>{ S.d=e.target.value; render(); announce(); });
+/* нашар көретіндерге арналған баптаулар: әріп өлшемі, түсі, суреттер, аралық */
+const KZ0={fs:"1",theme:"",img:"",sp:""};
+let KZ=(()=>{ try{ return {...KZ0,...JSON.parse(localStorage.getItem("koz")||"{}")}; }catch{ return {...KZ0}; } })();
+const saveKZ=()=>{ try{ localStorage.setItem("koz",JSON.stringify(KZ)); }catch{} };
+function applyKZ(){
+  const h=document.documentElement, on=Object.keys(KZ0).some(k=>KZ[k]!==KZ0[k]);
+  for(const k in KZ0) KZ[k]===KZ0[k]?h.removeAttribute("data-"+k):h.setAttribute("data-"+k,KZ[k]);
+  on?h.setAttribute("data-a11y",""):h.removeAttribute("data-a11y");
+  h.classList.toggle("fc",matchMedia("(forced-colors: active)").matches);
+  document.querySelectorAll("[data-set]").forEach(b=>b.dataset.set!=="reset"&&b.setAttribute("aria-pressed",KZ[b.dataset.set]===b.dataset.v));
+  $(".eye").classList.toggle("on",on);
+}
+applyKZ();
 /* беттің тұрақты мәтіндері және тіл ауыстырғыш */
 function chrome(){
   const full=k=>`${fmt(k)} ${k.slice(0,4)} ${X.y}`, u=new URL(location.href);
